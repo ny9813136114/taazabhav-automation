@@ -995,6 +995,20 @@
     "clip": "harvest",
     "voice": "male"
    }
+  },
+  {
+   "series": "Y",
+   "key": "gehu-msp-2027",
+   "date": "2026-11-29",
+   "video": "sVDSJSVfeNk",
+   "title": "गेहूं MSP 2027 ₹2,610: सिर्फ़ ₹25 बढ़ा | Wheat MSP 2027-28 #Shorts",
+   "scheme": "gehu",
+   "look": {
+    "story": 5,
+    "theme": 5,
+    "clip": "wheat",
+    "voice": "female"
+   }
   }
  ]
 }
