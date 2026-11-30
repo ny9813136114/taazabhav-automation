@@ -1023,6 +1023,20 @@
     "clip": "village",
     "voice": "male"
    }
+  },
+  {
+   "series": "B",
+   "key": "pmkisan|status|2026-11-30",
+   "date": "2026-11-30",
+   "video": null,
+   "title": "पीएम किसान 25वीं किस्त कब आएगी? सच – 30 नवंबर | PM Kisan 25th Installment Date #Shorts",
+   "scheme": "pmkisan",
+   "look": {
+    "story": 1,
+    "theme": 0,
+    "clip": "sunrise",
+    "voice": "female"
+   }
   }
  ]
 }
