@@ -1037,6 +1037,20 @@
     "clip": "sunrise",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Ujjain APMC",
+   "date": "2026-12-01",
+   "video": "vHigIvErVpI",
+   "title": "उज्जैन मंडी भाव आज | प्याज़, आलू, सोयाबीन, चना का पूरा हाल | 28 नवंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 2,
+    "theme": 7,
+    "clip": "market",
+    "voice": "male"
+   }
   }
  ]
 }
