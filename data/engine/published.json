@@ -1079,6 +1079,20 @@
     "clip": "rain",
     "voice": "male"
    }
+  },
+  {
+   "series": "Y",
+   "key": "dhan-msp",
+   "date": "2026-12-02",
+   "video": "9LnIJAre7jE",
+   "title": "धान MSP ₹2,441: मंडी में कम मिले तो क्या करें | Dhan MSP 2026-27 #Shorts",
+   "scheme": "dhan",
+   "look": {
+    "story": 5,
+    "theme": 0,
+    "clip": "paddy",
+    "voice": "female"
+   }
   }
  ]
 }
