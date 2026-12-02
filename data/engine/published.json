@@ -1065,6 +1065,20 @@
     "clip": "tractor",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Jaora APMC",
+   "date": "2026-12-02",
+   "video": "68GDSNpIWfU",
+   "title": "जावरा मंडी भाव आज | प्याज़, मूंगफली, सोयाबीन, गेहूं का पूरा हाल | 30 नवंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 4,
+    "theme": 2,
+    "clip": "rain",
+    "voice": "male"
+   }
   }
  ]
 }
