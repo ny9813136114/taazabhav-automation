@@ -1121,6 +1121,20 @@
     "clip": "harvest",
     "voice": "female"
    }
+  },
+  {
+   "series": "Y",
+   "key": "pala-bachav",
+   "date": "2026-12-03",
+   "video": "Feg4lT_4t9Y",
+   "title": "पाले से फसल कैसे बचाएं? 3 काम | Pala Se Fasal Kaise Bachaye #Shorts",
+   "scheme": "pala",
+   "look": {
+    "story": 2,
+    "theme": 1,
+    "clip": "tractor",
+    "voice": "male"
+   }
   }
  ]
 }
