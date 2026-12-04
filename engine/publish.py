@@ -121,8 +121,13 @@ def on_youtube(series):
     return raw.lower() == "all" or series.upper() in {x.strip().upper() for x in raw.split(",")}
 
 
+def is_official(ep):
+    """B on an official kist-date day: the one video that may go out besides the daily mandi samachar."""
+    return ep.get("series") == "B" and "|announced|" in ep.get("key", "")
+
+
 def publish(path, ep, alert):
-    if ep.get("meta_only") or not on_youtube(ep["series"]):
+    if ep.get("meta_only") or not (on_youtube(ep["series"]) or is_official(ep)):
         print(f"[engine] series {ep['series']} ({ep['key']}) is off YouTube (YT_SERIES / meta_only), FB/IG only")
         meta_reels(path, ep, alert)
         return None
@@ -150,7 +155,7 @@ def meta_reels(path, ep, alert):
     import meta_publish
     if not meta_publish.enabled():
         return None
-    if not meta_publish.on_meta(ep["series"]):
+    if not (meta_publish.on_meta(ep["series"]) or is_official(ep)):
         print(f"[engine] Meta Reel: series {ep['series']} is off (META_ON), YouTube only")
         return None
     try:

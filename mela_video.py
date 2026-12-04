@@ -223,6 +223,9 @@ def render(props, out_path):
 def main():
     from notify import send_telegram_alert
     today = datetime.now(IST).date()
+    if os.environ.get("MELA_LIVE", "").strip() != "1":
+        print("[melas] off since 4 Dec 2026 (one public video a day); MELA_LIVE=1 turns it back on")
+        return 0
     try:
         events = fetch_events()
     except Exception as e:
