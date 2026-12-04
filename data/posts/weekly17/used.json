@@ -6,6 +6,7 @@
   "Groundnut|Garoth",
   "Indore APMC",
   "Jaora APMC",
+  "Kota APMC",
   "Maize|Biaora",
   "Maize|Kasrawad",
   "Mandsaur APMC",
@@ -82,6 +83,7 @@
   "nuksan|0",
   "nuksan|1",
   "nuksan|2",
+  "pala-bachav",
   "pm-dhan-dhaanya",
   "pm-kusum",
   "pm-tractor-fake",
@@ -114,8 +116,9 @@
   "stuck-pmkisan",
   "tractor-subsidy",
   "uas-bangalore-krishi-mela:2026-11-13:tomorrow",
-  "weekly17-08-a0",
-  "weekly17-09-a0",
+  "weekly17-10-a0",
+  "weekly17-11-a0",
+  "weekly17-12-a0",
   "yojana-pkvy-jaivik",
   "yojana-pmmsy-machhli"
 ]\n
