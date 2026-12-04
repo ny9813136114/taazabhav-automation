@@ -1149,6 +1149,20 @@
     "clip": "sunrise",
     "voice": "female"
    }
+  },
+  {
+   "series": "Y",
+   "key": "mfmb-haryana",
+   "date": "2026-12-04",
+   "video": "KjicmG62SFI",
+   "title": "मेरी फसल मेरा ब्योरा क्यों ज़रूरी? | MFMB Registration Haryana #Shorts",
+   "scheme": "mfmb",
+   "look": {
+    "story": 4,
+    "theme": 2,
+    "clip": "farmer",
+    "voice": "male"
+   }
   }
  ]
 }
