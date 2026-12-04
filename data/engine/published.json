@@ -1163,6 +1163,20 @@
     "clip": "farmer",
     "voice": "male"
    }
+  },
+  {
+   "series": "B",
+   "key": "pmkisan|status|2026-12-04",
+   "date": "2026-12-04",
+   "video": null,
+   "title": "पीएम किसान 25वीं किस्त कब आएगी? सच – 4 दिसंबर | PM Kisan 25th Installment Date #Shorts",
+   "scheme": "pmkisan",
+   "look": {
+    "story": 5,
+    "theme": 1,
+    "clip": "hands",
+    "voice": "female"
+   }
   }
  ]
 }
