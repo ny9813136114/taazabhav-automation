@@ -1233,6 +1233,20 @@
     "clip": "farmer",
     "voice": "female"
    }
+  },
+  {
+   "series": "B",
+   "key": "mpkalyan|status|2026-12-06",
+   "date": "2026-12-06",
+   "video": null,
+   "title": "मुख्यमंत्री किसान कल्याण योजना 16वीं किस्त कब आएगी? सच – 6 दिसंबर | MP Kisan Kalyan 16th Ins #Shorts",
+   "scheme": "mpkalyan",
+   "look": {
+    "story": 4,
+    "theme": 5,
+    "clip": "market",
+    "voice": "male"
+   }
   }
  ]
 }
