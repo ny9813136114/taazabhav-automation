@@ -1219,6 +1219,20 @@
     "clip": "grain",
     "voice": "male"
    }
+  },
+  {
+   "series": "Y",
+   "key": "ap-annadatha-sukhibhava",
+   "date": "2026-12-06",
+   "video": "MICWit-rl_k",
+   "title": "आंध्र प्रदेश अन्नदाता सुखीभव: साल में ₹20,000 | Annadatha Sukhibhava #Shorts",
+   "scheme": "annadatha",
+   "look": {
+    "story": 3,
+    "theme": 4,
+    "clip": "farmer",
+    "voice": "female"
+   }
   }
  ]
 }
