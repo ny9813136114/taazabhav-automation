@@ -1247,6 +1247,20 @@
     "clip": "market",
     "voice": "male"
    }
+  },
+  {
+   "series": "V",
+   "key": "Jaora APMC",
+   "date": "2026-12-07",
+   "video": "HUBka6Qty3A",
+   "title": "जावरा मंडी भाव आज | लहसुन, प्याज़, सोयाबीन, गेहूं का पूरा हाल | 5 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 5,
+    "theme": 4,
+    "clip": "hands",
+    "voice": "female"
+   }
   }
  ]
 }
