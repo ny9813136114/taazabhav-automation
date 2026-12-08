@@ -1275,6 +1275,20 @@
     "clip": "canal",
     "voice": "male"
    }
+  },
+  {
+   "series": "V",
+   "key": "Neemuch APMC",
+   "date": "2026-12-08",
+   "video": "XwPXxuQ10Ts",
+   "title": "नीमच मंडी भाव आज | लहसुन, मूंगफली, सोयाबीन, गेहूं का पूरा हाल | 5 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 1,
+    "theme": 7,
+    "clip": "generic",
+    "voice": "female"
+   }
   }
  ]
 }
