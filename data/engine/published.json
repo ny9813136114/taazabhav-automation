@@ -1317,6 +1317,20 @@
     "clip": "grain",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Ujjain APMC",
+   "date": "2026-12-09",
+   "video": "jDKTJxKAJNU",
+   "title": "उज्जैन मंडी भाव आज | प्याज़, धान, आलू, सोयाबीन का पूरा हाल | 7 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 4,
+    "theme": 5,
+    "clip": "farmer",
+    "voice": "male"
+   }
   }
  ]
 }
