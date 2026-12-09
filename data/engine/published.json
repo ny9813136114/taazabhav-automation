@@ -1331,6 +1331,20 @@
     "clip": "farmer",
     "voice": "male"
    }
+  },
+  {
+   "series": "Y",
+   "key": "pm-kisan-maandhan",
+   "date": "2026-12-09",
+   "video": "x7H8pWpsa0Y",
+   "title": "PM किसान मानधन: 60 के बाद ₹3,000 महीना पेंशन | PM Kisan Maandhan Yojana #Shorts",
+   "scheme": "pmkmy",
+   "look": {
+    "story": 5,
+    "theme": 7,
+    "clip": "tractor",
+    "voice": "female"
+   }
   }
  ]
 }
