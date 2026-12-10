@@ -1345,6 +1345,20 @@
     "clip": "tractor",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Kota APMC",
+   "date": "2026-12-10",
+   "video": "IhsKRuyvqlA",
+   "title": "कोटा मंडी भाव आज | लहसुन, सोयाबीन, गेहूं, चना का पूरा हाल | 8 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 0,
+    "theme": 2,
+    "clip": "canal",
+    "voice": "male"
+   }
   }
  ]
 }
