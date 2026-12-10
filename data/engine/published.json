@@ -1359,6 +1359,20 @@
     "clip": "canal",
     "voice": "male"
    }
+  },
+  {
+   "series": "Y",
+   "key": "pmkisan-status-words",
+   "date": "2026-12-10",
+   "video": "9YY6Wl8v4Xs",
+   "title": "PM Kisan Status में RFT, FTO का मतलब क्या? | PM Kisan FTO Generated Meaning #Shorts",
+   "scheme": "pmkisan",
+   "look": {
+    "story": 1,
+    "theme": 6,
+    "clip": "generic",
+    "voice": "female"
+   }
   }
  ]
 }
