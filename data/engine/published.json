@@ -1401,6 +1401,20 @@
     "clip": "market",
     "voice": "female"
    }
+  },
+  {
+   "series": "Y",
+   "key": "bima-kcc-auto",
+   "date": "2026-12-11",
+   "video": "cZ3AfZ0YNkI",
+   "title": "KCC वालों का फसल बीमा अपने आप? ऐसे करें मना | PMFBY Opt Out #Shorts",
+   "scheme": "pmfby",
+   "look": {
+    "story": 4,
+    "theme": 2,
+    "clip": "farmer",
+    "voice": "male"
+   }
   }
  ]
 }
