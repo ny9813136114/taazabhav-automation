@@ -1429,6 +1429,20 @@
     "clip": "tractor",
     "voice": "female"
    }
+  },
+  {
+   "series": "Y",
+   "key": "mh-namo-shetkari",
+   "date": "2026-12-12",
+   "video": "KGXPhwFmLNI",
+   "title": "नमो शेतकरी महासम्मान निधि: PM किसान मिलाकर ₹12,000 | Namo Shetkari Yojana #Shorts",
+   "scheme": "namoshetkari",
+   "look": {
+    "story": 0,
+    "theme": 2,
+    "clip": "village",
+    "voice": "male"
+   }
   }
  ]
 }
