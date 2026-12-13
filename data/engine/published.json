@@ -1457,6 +1457,20 @@
     "clip": "canal",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Indore APMC",
+   "date": "2026-12-13",
+   "video": "L7HTXBAYxY4",
+   "title": "इंदौर मंडी भाव आज | प्याज़, आलू, सोयाबीन, गेहूं का पूरा हाल | 12 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 2,
+    "theme": 1,
+    "clip": "rain",
+    "voice": "male"
+   }
   }
  ]
 }
