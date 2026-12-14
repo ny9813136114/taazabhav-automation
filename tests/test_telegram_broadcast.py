@@ -41,8 +41,10 @@ class SitePricesTest(unittest.TestCase):
 
 
 class MainTest(unittest.TestCase):
+    """The broadcast as it runs when Telegram is switched on (tg_gate.PAUSED = False)."""
     def run_main(self, fetch, d):
-        with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "t"}), \
+        import tg_gate
+        with patch.object(tg_gate, "PAUSED", False), patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "t"}), \
              patch.object(tb, "HISTORY_DIR", d), patch.object(tb, "LAST_POST", os.path.join(d, "_last.json")), \
              patch.object(tb, "fetch_state", side_effect=fetch), \
              patch.object(tb, "_post_to_channel") as post, \

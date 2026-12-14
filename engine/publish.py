@@ -24,6 +24,9 @@ CHANNEL = "@taazabhav"
 
 
 def _tg(method, data, files=None):
+    from tg_gate import blocked
+    if method.startswith("send") and blocked(method):
+        return {"ok": True, "result": {"message_id": 0}}
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
         raise RuntimeError("TELEGRAM_BOT_TOKEN not set")

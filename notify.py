@@ -12,7 +12,7 @@ def annotate(message):
     print(f"::error::{text}")
 
 
-def send_telegram_alert(message):
+def send_telegram_alert(message, site=False):
     """Sends message to the configured Telegram chat via the Bot API.
 
     Deliberately fails silent: if TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID aren't
@@ -23,6 +23,10 @@ def send_telegram_alert(message):
     fine, but it must never turn one real failure into two.
     """
     annotate(message)
+    # 14 Dec 2026: only website-problem alerts (site=True) while Telegram is paused.
+    from tg_gate import blocked
+    if not site and blocked("alert"):
+        return
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
     if not bot_token or not chat_id:
