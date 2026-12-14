@@ -1499,6 +1499,20 @@
     "clip": "harvest",
     "voice": "male"
    }
+  },
+  {
+   "series": "Y",
+   "key": "up-krishak-durghatna",
+   "date": "2026-12-14",
+   "video": "lNxVjPndoUc",
+   "title": "UP मुख्यमंत्री कृषक दुर्घटना कल्याण योजना: ₹5 लाख तक | Krishak Durghatna Yojana #Shorts",
+   "scheme": "updurghatna",
+   "look": {
+    "story": 5,
+    "theme": 5,
+    "clip": "village",
+    "voice": "female"
+   }
   }
  ]
 }
