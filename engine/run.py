@@ -32,8 +32,9 @@ def mode(series=None):
     # repo variable BHAV_V2_LIVE is "1" (owner rule: 2 preview days first).
     if series in ("A", "E") and os.environ.get("BHAV_V2_LIVE", "").strip() != "1":
         return "preview"
-    # Series Y posts at 12:30 (owner "haan", 9 Nov 2026); YOJANA_LIVE=0 makes it a preview again.
-    if series == "Y" and os.environ.get("YOJANA_LIVE", "").strip() == "0":
+    # 4 Dec 2026 (owner: "roz ek video hi upload karo"): ONE public video a day, the 07:30 mandi samachar (V).
+    # Y yojana is a Telegram preview unless YOJANA_LIVE=1; B kist posts only on an official-date day (see main()).
+    if series == "Y" and os.environ.get("YOJANA_LIVE", "").strip() != "1":
         return "preview"
     # Series V (mandi samachar, 1-2 min): live from 25 Nov 2026 (owner: "kal se hi start karo");
     # the repo variable V_LIVE=0 makes it a Telegram preview again.
@@ -126,6 +127,9 @@ def main(series):
             return 0
         print(f"[engine] {series} {run_mode}: {ep['key']} | {ep['title']}")
         series = ep["series"]
+        if series == "B" and run_mode == "publish" and "|announced|" not in ep.get("key", "") \
+                and os.environ.get("B_DAILY_LIVE", "").strip() != "1":
+            run_mode = "preview"  # one video a day: B goes public only when an official kist date is out
         if ep.get("demand") and run_mode == "publish" and os.environ.get("N_LIVE", "").strip() != "1":
             run_mode = "preview"  # the demand reel previews on Telegram until N_LIVE=1
         ep.setdefault("theme", look.theme_for(today))

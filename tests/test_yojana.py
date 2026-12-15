@@ -137,13 +137,14 @@ class FormatTest(unittest.TestCase):
 
 
 class ModeTest(unittest.TestCase):
-    def test_y_posts_unless_yojana_live_0(self):
+    def test_y_previews_unless_yojana_live_1(self):
+        # 4 Dec 2026: one public video a day (V), so Y is a preview until YOJANA_LIVE=1
         from engine.run import mode
         with mock.patch.dict(os.environ, {"ENGINE_MODE": "auto", "ENGINE_LIVE": "1", "YOJANA_LIVE": ""}):
-            self.assertEqual(mode("Y"), "publish")
-        with mock.patch.dict(os.environ, {"ENGINE_MODE": "auto", "ENGINE_LIVE": "1", "YOJANA_LIVE": "0"}):
             self.assertEqual(mode("Y"), "preview")
-            self.assertEqual(mode("B"), "publish")
+            self.assertEqual(mode("V"), "publish")
+        with mock.patch.dict(os.environ, {"ENGINE_MODE": "auto", "ENGINE_LIVE": "1", "YOJANA_LIVE": "1"}):
+            self.assertEqual(mode("Y"), "publish")
 
     def test_y_has_slot_playlist_and_meta(self):
         import meta_publish

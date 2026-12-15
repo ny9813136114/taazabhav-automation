@@ -25,7 +25,8 @@ class MetaOnTest(unittest.TestCase):
         from posts import bhav, pillar, run
         with mock.patch.dict(os.environ, {"META_ON": "A,D,B", "BHAV_POSTS_LIVE": "1", "POSTS_LIVE": "1", "PILLAR_LIVE": "1"}), \
                 mock.patch("sys.argv", ["x"]), mock.patch("posts.run.publish") as pub, mock.patch("posts.bhav.publish") as pub2, \
-                mock.patch("posts.pillar.publish") as pub3:
+                mock.patch("posts.pillar.publish") as pub3, \
+                mock.patch("posts.bhav.EXTRA_DAYS", ()):  # the Thu/Fri/Sat extra round-up would hit the network
             self.assertEqual(run.main(), 0)
             self.assertEqual(bhav.main(), 0)
             self.assertEqual(pillar.main(), 0)
