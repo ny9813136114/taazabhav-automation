@@ -1,0 +1,101 @@
+"""Website watch: the one thing that still goes to Telegram (14 Dec 2026).
+
+python site_watch.py          site up? (home page + price API), alert if down
+python site_watch.py --fresh  also alert if the newest prices are over a day old
+python site_watch.py --test   send one test alert and fail loudly if Telegram refuses
+
+Alerts go to the owner chat (TELEGRAM_CHAT_ID) even while tg_gate.PAUSED is on.
+GitHub runners sometimes can't reach the site for a minute ("Network is
+unreachable"), so a check only counts as down after 3 tries over ~2 minutes.
+"""
+import os
+import sys
+import time
+from datetime import datetime, timedelta
+
+import requests
+
+from notify import annotate
+from telegram_broadcast import IST, SITE, STATES, fetch_state, state_prices
+
+UA = {"User-Agent": "taazabhav-site-watch"}
+
+
+def send(text):
+    """Telegram message to the owner. Raises with Telegram's own reason."""
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not tok or not chat:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID secret is missing")
+    r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                      data={"chat_id": chat, "text": text, "disable_web_page_preview": "true"}, timeout=20)
+    if r.status_code != 200:
+        raise RuntimeError(f"Telegram refused the alert: HTTP {r.status_code} {r.text[:300]}")
+
+
+def get(path, tries=3, wait=60):
+    """-> None when the page answered 200, else the last problem."""
+    last = None
+    for i in range(tries):
+        try:
+            r = requests.get(SITE + path, timeout=30, headers=UA)
+            if r.status_code == 200:
+                return None
+            last = f"HTTP {r.status_code}"
+        except Exception as e:
+            last = type(e).__name__
+        if i < tries - 1:
+            time.sleep(wait)
+    return last
+
+
+def newest_price_date():
+    best = None
+    for state in STATES:
+        try:
+            d = state_prices(fetch_state(state))[3]
+        except Exception:
+            continue
+        if d and (best is None or d > best):
+            best = d
+    return best
+
+
+def problems(fresh, today=None):
+    out = []
+    down = get("/")
+    if down:
+        out.append(f"taazabhav.com nahi khul rahi ({down}).")
+    elif fresh:
+        today = today or datetime.now(IST).date()
+        newest = newest_price_date()
+        if newest is None:
+            out.append("Site khuli hai par mandi bhav nahi padh paaye (price API se data nahi aaya).")
+        elif newest < (today - timedelta(days=1)).isoformat():
+            out.append(f"Mandi bhav update nahi hue: sabse naya bhav {newest} ka hai.")
+    return out
+
+
+def main(argv):
+    if "--test" in argv:
+        try:
+            send("TaazaBhav test: website alerts ab sirf yahin aayenge (site down ya bhav update na ho to). Baaki Telegram posts band hain.")
+        except Exception as e:
+            annotate(str(e))
+            return 1
+        print("Test alert sent.")
+        return 0
+    found = problems("--fresh" in argv)
+    if not found:
+        print("Site OK.")
+        return 0
+    text = "TaazaBhav WEBSITE ALERT\n\n" + "\n".join("• " + p for p in found) + f"\n\n{SITE}"
+    annotate(text)
+    try:
+        send(text)
+    except Exception as e:
+        annotate(str(e))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

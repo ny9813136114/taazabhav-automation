@@ -1,0 +1,39 @@
+name: Website watch (Telegram alert)
+
+# 14 Dec 2026: the only thing still sent to Telegram. Every 2 hours: is
+# taazabhav.com up? Once a day (09:50 IST run): are the mandi prices fresh?
+# Run it by hand with "test" ticked to send one test alert.
+on:
+  schedule:
+    - cron: "20 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send one test alert to Telegram"
+        type: boolean
+        default: false
+
+concurrency:
+  group: taazabhav-site-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Check the site
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          args=""
+          if [ "${{ inputs.test }}" = "true" ]; then args="--test"; fi
+          # 04:20 UTC = 09:50 IST: yesterday's prices must be in by now.
+          if [ "$(date -u +%H)" = "04" ]; then args="$args --fresh"; fi
+          python site_watch.py $args

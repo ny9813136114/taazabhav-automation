@@ -63,6 +63,10 @@ def tell_owner(text):
     import urllib.parse
     import urllib.request
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    from tg_gate import blocked
+    if blocked("slot note"):
+        print(text)
+        return
     if not tok or not chat:
         print(text)
         return

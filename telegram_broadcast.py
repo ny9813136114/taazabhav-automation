@@ -290,6 +290,9 @@ def main():
     """0 when every state was posted (or today's post already went out),
     1 when the site could not be read or a post failed. The owner gets a
     Telegram alert for every failure."""
+    from tg_gate import blocked
+    if blocked("channel broadcast"):  # 14 Dec 2026: no engagement, paused
+        return 0
     bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not bot_token:
         print("TELEGRAM_BOT_TOKEN not set -- skipping Telegram broadcast entirely.")
