@@ -1,0 +1,66 @@
+name: One-off FB Reel (owner video)
+
+# Manual only. Posts ONE owner-supplied video to the Facebook Page as a Reel
+# (Facebook only: no Instagram, no Story). Falls back to a normal Page video
+# if Facebook refuses the Reel (length). Link goes in the first comment.
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "HTTPS link to the mp4"
+        required: true
+      caption_file:
+        description: "Caption file in the repo"
+        required: true
+        default: content/oneoff/gehu-peela.txt
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Post
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          COMMENTS_LIVE: ${{ vars.COMMENTS_LIVE }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          CAPTION_FILE: ${{ inputs.caption_file }}
+        run: |
+          echo "::add-mask::$VIDEO_URL"
+          curl -sSL --fail -o /tmp/v.mp4 "$VIDEO_URL"
+          ls -la /tmp/v.mp4
+          python - <<'PY'
+          import os, requests, meta_publish as mp
+          from brand import add_brand_line
+          cap = add_brand_line(mp.strip_utm(open(os.environ["CAPTION_FILE"], encoding="utf-8").read().strip()))
+          comment = mp.default_comment(cap)
+          live = bool(comment) and mp.comments_live()
+          tok, _ig = mp.page_credentials()
+          text = mp.fb_caption(cap) if live else cap
+          try:
+              fid = mp.post_facebook_reel("/tmp/v.mp4", text, tok)
+              kind, reel = "reel", True
+          except Exception as e:
+              print("Reel refused, posting as normal Page video:", e)
+              page = os.environ["FB_PAGE_ID"]
+              with open("/tmp/v.mp4", "rb") as fh:
+                  r = requests.post(f"{mp.GRAPH}/{page}/videos", data={"description": text, "access_token": tok},
+                                    files={"source": fh}, timeout=900)
+              fid = mp._check(r, "FB video")["id"]
+              kind, reel = "video", False
+          print("POSTED", kind, fid)
+          if live:
+              cid, err = mp.link_comment(fid, cap, comment, tok, reel)
+              print("comment:", cid, err)
+          else:
+              print("COMMENTS_LIVE off: link stays in caption")
+          PY
