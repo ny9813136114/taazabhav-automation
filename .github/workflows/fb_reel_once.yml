@@ -4,11 +4,14 @@ name: One-off FB Reel (owner video)
 # (Facebook only: no Instagram, no Story). Falls back to a normal Page video
 # if Facebook refuses the Reel (length). Link goes in the first comment.
 on:
+  push:
+    branches: [claude/fb-reel-gehu-oneoff]
+    paths: [content/oneoff/run.txt]
   workflow_dispatch:
     inputs:
       video_url:
         description: "HTTPS link to the mp4"
-        required: true
+        required: false
       caption_file:
         description: "Caption file in the repo"
         required: true
@@ -32,9 +35,10 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           COMMENTS_LIVE: ${{ vars.COMMENTS_LIVE }}
-          VIDEO_URL: ${{ inputs.video_url }}
-          CAPTION_FILE: ${{ inputs.caption_file }}
+          VIDEO_URL: ${{ inputs.video_url || '' }}
+          CAPTION_FILE: ${{ inputs.caption_file || 'content/oneoff/gehu-peela.txt' }}
         run: |
+          [ -n "$VIDEO_URL" ] || VIDEO_URL=$(head -n1 content/oneoff/run.txt)
           echo "::add-mask::$VIDEO_URL"
           curl -sSL --fail -o /tmp/v.mp4 "$VIDEO_URL"
           ls -la /tmp/v.mp4
