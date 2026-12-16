@@ -32,8 +32,11 @@ def send(text):
         raise RuntimeError(f"Telegram refused the alert: HTTP {r.status_code} {r.text[:300]}")
 
 
-def get(path, tries=3, wait=60):
-    """-> None when the page answered 200, else the last problem."""
+def get(path, tries=5, wait=120):
+    """-> None when the page answered 200, else the last problem.
+    16 Dec 2026: one run alerted "site down" for a short blip seen only from the
+    GitHub runner (the site was up minutes later). So only alert when the site
+    stays down for about 10 minutes, and keep the error text for the report."""
     last = None
     for i in range(tries):
         try:
@@ -42,7 +45,7 @@ def get(path, tries=3, wait=60):
                 return None
             last = f"HTTP {r.status_code}"
         except Exception as e:
-            last = type(e).__name__
+            last = f"{type(e).__name__}: {str(e)[-120:]}"
         if i < tries - 1:
             time.sleep(wait)
     return last
