@@ -37,7 +37,11 @@ def get(path, tries=5, wait=120):
     16 Dec 2026: one run alerted "site down" for a short blip seen only from the
     GitHub runner (the site was up minutes later). So only alert when the site
     stays down for about 10 minutes, and keep the error text for the report."""
-    last = None
+    17 Dec 2026: a second false alarm came from "[Errno 101] Network is
+    unreachable" on every try. That error means the GitHub runner itself had no
+    network route (the site answered 200 from elsewhere), so when every try fails
+    only that way it is not counted as the site being down."""
+    last, errs = None, []
     for i in range(tries):
         try:
             r = requests.get(SITE + path, timeout=30, headers=UA)
@@ -46,8 +50,12 @@ def get(path, tries=5, wait=120):
             last = f"HTTP {r.status_code}"
         except Exception as e:
             last = f"{type(e).__name__}: {str(e)[-120:]}"
+        errs.append(last)
         if i < tries - 1:
             time.sleep(wait)
+    if errs and all("Network is unreachable" in e for e in errs):
+        print("Runner had no network route to the site on every try; not a site outage, no alert.")
+        return None
     return last
 
 
