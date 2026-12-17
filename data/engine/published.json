@@ -1541,6 +1541,20 @@
     "clip": "sunrise",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Mandsaur APMC",
+   "date": "2026-12-17",
+   "video": "Hbe_1ZAoHWg",
+   "title": "मंदसौर मंडी भाव आज | लहसुन, प्याज़, मूंगफली, सोयाबीन का पूरा हाल | 16 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 2,
+    "theme": 7,
+    "clip": "grain",
+    "voice": "male"
+   }
   }
  ]
 }
