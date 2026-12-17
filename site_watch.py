@@ -36,7 +36,7 @@ def get(path, tries=5, wait=120):
     """-> None when the page answered 200, else the last problem.
     16 Dec 2026: one run alerted "site down" for a short blip seen only from the
     GitHub runner (the site was up minutes later). So only alert when the site
-    stays down for about 10 minutes, and keep the error text for the report."""
+    stays down for about 10 minutes, and keep the error text for the report.
     17 Dec 2026: a second false alarm came from "[Errno 101] Network is
     unreachable" on every try. That error means the GitHub runner itself had no
     network route (the site answered 200 from elsewhere), so when every try fails
