@@ -1555,6 +1555,20 @@
     "clip": "grain",
     "voice": "male"
    }
+  },
+  {
+   "series": "V",
+   "key": "Jaora APMC",
+   "date": "2026-12-18",
+   "video": "r1fS8NGk-Vg",
+   "title": "जावरा मंडी भाव आज | लहसुन, प्याज़, मूंगफली, सोयाबीन का पूरा हाल | 17 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 3,
+    "theme": 5,
+    "clip": "hands",
+    "voice": "female"
+   }
   }
  ]
 }
