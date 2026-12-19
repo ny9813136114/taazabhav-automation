@@ -1569,6 +1569,20 @@
     "clip": "hands",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Kota APMC",
+   "date": "2026-12-19",
+   "video": "2_baj1Ej7oI",
+   "title": "कोटा मंडी भाव आज | लहसुन, सोयाबीन, गेहूं, चना का पूरा हाल | 17 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 4,
+    "theme": 2,
+    "clip": "village",
+    "voice": "male"
+   }
   }
  ]
 }
