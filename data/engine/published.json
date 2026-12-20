@@ -1583,6 +1583,20 @@
     "clip": "village",
     "voice": "male"
    }
+  },
+  {
+   "series": "V",
+   "key": "Indore APMC",
+   "date": "2026-12-20",
+   "video": "0opIniDcGzA",
+   "title": "इंदौर मंडी भाव आज | लहसुन, प्याज़, मूंगफली, आलू का पूरा हाल | 18 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 5,
+    "theme": 6,
+    "clip": "generic",
+    "voice": "female"
+   }
   }
  ]
 }
