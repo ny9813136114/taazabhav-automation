@@ -20,8 +20,19 @@ class FeedError(Exception):
     pass
 
 
-def _get():
-    r = requests.get(FEED_URL, timeout=90, headers={"User-Agent": "TaazaBhav-engine/1.0"})
+def _get(tries=4, wait=90, sleep=time.sleep):
+    # 21 Dec 2026: two slots in a day were skipped because the GitHub runner
+    # briefly had no network route to the site ("[Errno 101] Network is
+    # unreachable"). Connection errors now get a few more tries, ~5 min in all.
+    for i in range(tries):
+        try:
+            r = requests.get(FEED_URL, timeout=90, headers={"User-Agent": "TaazaBhav-engine/1.0"})
+            break
+        except requests.exceptions.ConnectionError:
+            if i == tries - 1:
+                raise
+            print(f"yt-feed not reachable (try {i + 1}/{tries}), retrying in {wait}s")
+            sleep(wait)
     if r.status_code != 200:
         raise FeedError(f"yt-feed HTTP {r.status_code}")
     data = r.json()
