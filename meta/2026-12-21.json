@@ -1,0 +1,194 @@
+{
+ "week_start": "2026-12-14",
+ "summary": {
+  "posts": 12,
+  "fb": 9,
+  "ig": 3,
+  "total": {
+   "reach": 1919,
+   "shares": 10,
+   "comments": 16,
+   "saves": 0,
+   "reactions": 11
+  },
+  "formats": {
+   "V": {
+    "posts": 7,
+    "score": 13,
+    "reach": 1171,
+    "per_post": 1.9
+   },
+   "bhav2": {
+    "posts": 2,
+    "score": 1,
+    "reach": 22,
+    "per_post": 0.5
+   },
+   "Bhav carousel": {
+    "posts": 1,
+    "score": 21,
+    "reach": 218,
+    "per_post": 21.0
+   },
+   "Yojana ki Baat Reel": {
+    "posts": 2,
+    "score": 1,
+    "reach": 508,
+    "per_post": 0.5
+   }
+  }
+ },
+ "posts": [
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127968001489082",
+   "time": "2026-12-20T07:37:32+05:30",
+   "format": "V",
+   "hook": "इंदौर मंडी भाव आज | लहसुन, प्याज़, मूंगफली, आलू का पूरा हाल | 18 दिसंबर",
+   "link": "https://www.facebook.com/reel/1685518089977991/",
+   "reach": 157,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127790143489082",
+   "time": "2026-12-19T07:36:59+05:30",
+   "format": "V",
+   "hook": "कोटा मंडी भाव आज | लहसुन, सोयाबीन, गेहूं, चना का पूरा हाल | 17 दिसंबर",
+   "link": "https://www.facebook.com/reel/2424690708279405/",
+   "reach": 203,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 1
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127620907489082",
+   "time": "2026-12-18T07:34:52+05:30",
+   "format": "V",
+   "hook": "जावरा मंडी भाव आज | लहसुन, प्याज़, मूंगफली, सोयाबीन का पूरा हाल | 17 दिसंबर",
+   "link": "https://www.facebook.com/reel/1258461939841991/",
+   "reach": 56,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 1
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127444009489082",
+   "time": "2026-12-17T07:38:18+05:30",
+   "format": "V",
+   "hook": "मंदसौर मंडी भाव आज | लहसुन, प्याज़, मूंगफली, सोयाबीन का पूरा हाल | 16 दिसंबर",
+   "link": "https://www.facebook.com/reel/1492385839776302/",
+   "reach": 198,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127336027489082",
+   "time": "2026-12-16T18:31:20+05:30",
+   "format": "bhav2",
+   "hook": "सोयाबीन: सबसे ऊंचा भाव किस मंडी में? · 16 दिसंबर",
+   "link": "https://www.facebook.com/122114295681489082/posts/122127336027489082",
+   "reach": 19,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127309453489082",
+   "time": "2026-12-16T15:15:03+05:30",
+   "format": "Bhav carousel",
+   "hook": "गेहूं की फसल पीली पड़ रही है? इस वीडियो में 3 आम वजह:",
+   "link": "https://www.facebook.com/reel/2082022262484289/",
+   "reach": 218,
+   "shares": 10,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122127263241489082",
+   "time": "2026-12-16T07:36:21+05:30",
+   "format": "V",
+   "hook": "नीमच मंडी भाव आज | लहसुन, प्याज़, मूंगफली, सोयाबीन का पूरा हाल | 14 दिसंबर",
+   "link": "https://www.facebook.com/reel/1735940034916475/",
+   "reach": 129,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 1
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122126874105489082",
+   "time": "2026-12-14T12:32:46+05:30",
+   "format": "Yojana ki Baat Reel",
+   "hook": "UP मुख्यमंत्री कृषक दुर्घटना कल्याण योजना: ₹5 लाख तक | Krishak Durghatna Yojana",
+   "link": "https://www.facebook.com/reel/1696993279107884/",
+   "reach": 495,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 3
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122126845611489082",
+   "time": "2026-12-14T07:36:29+05:30",
+   "format": "V",
+   "hook": "उज्जैन मंडी भाव आज | प्याज़, सोयाबीन, गेहूं का पूरा हाल | 12 दिसंबर",
+   "link": "https://www.facebook.com/reel/1904982240944578/",
+   "reach": 278,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 3
+  },
+  {
+   "net": "instagram",
+   "id": "18168336646498928",
+   "time": "2026-12-20T07:41:06+05:30",
+   "format": "V",
+   "hook": "इंदौर मंडी भाव आज | लहसुन, प्याज़, मूंगफली, आलू का पूरा हाल | 18 दिसंबर",
+   "link": "https://www.instagram.com/reel/DhJzH9xszYL/",
+   "reach": 150,
+   "shares": 0,
+   "saves": 0,
+   "views": 167,
+   "comments": 1,
+   "reactions": 2
+  },
+  {
+   "net": "instagram",
+   "id": "17894839377620174",
+   "time": "2026-12-16T18:31:39+05:30",
+   "format": "bhav2",
+   "hook": "सोयाबीन: सबसे ऊंचा भाव किस मंडी में? · 16 दिसंबर",
+   "link": "https://www.instagram.com/p/DhAqcgoiZek/",
+   "reach": 3,
+   "shares": 0,
+   "saves": 0,
+   "views": 13,
+   "comments": 0,
+   "reactions": 0
+  },
+  {
+   "net": "instagram",
+   "id": "17889867864627779",
+   "time": "2026-12-14T12:32:55+05:30",
+   "format": "Yojana ki Baat Reel",
+   "hook": "UP मुख्यमंत्री कृषक दुर्घटना कल्याण योजना: ₹5 लाख तक | Krishak Durghatna Yojana",
+   "link": "https://www.instagram.com/reel/Dg63w-QOgpX/",
+   "reach": 13,
+   "shares": 0,
+   "saves": 0,
+   "views": 18,
+   "comments": 0,
+   "reactions": 0
+  }
+ ],
+ "errors": []
+}
