@@ -15,6 +15,7 @@ is only repeated when its own error says taazabhav.com could not be read, and
 nothing in the log shows a video or post going out.
 
   python3 self_heal.py <owner/repo> <run id>     needs `gh` and GH_TOKEN
+  python3 self_heal.py --self-test <owner/repo>  only checks that logs can be read
   Env: HEAL_WAITS  seconds before each rerun, default "300,1500"
 Standard library only: it runs before any pip install."""
 import json
@@ -98,15 +99,41 @@ def patient(*args, tries=5, wait=20, sleep=time.sleep):
     for i in range(tries):
         try:
             return gh(*args)
-        except RuntimeError:
-            if i == tries - 1:
+        except RuntimeError as e:
+            if i == tries - 1 or "unknown flag" in str(e):
                 raise
             sleep(wait)
 
 
+def job_log(repo, job_id):
+    """A job's raw log. Newer gh versions (the runner's, not older ones) refuse text
+    with colour codes unless told to pass it on; every Actions log has them. That
+    stopped the first real repair on 22 Dec 2026."""
+    path = f"repos/{repo}/actions/jobs/{job_id}/logs"
+    try:
+        return patient("--allow-escape-sequences", path)
+    except RuntimeError as e:
+        if "unknown flag" not in str(e):
+            raise
+        return patient(path)
+
+
+def self_test(repo):
+    """Reads one real log with this machine's own gh and changes nothing (tests.yml)."""
+    runs = json.loads(patient(f"repos/{repo}/actions/workflows/engine.yml/runs?status=completed&per_page=1"))
+    run_id = runs["workflow_runs"][0]["id"]
+    job = json.loads(patient(f"repos/{repo}/actions/runs/{run_id}/jobs"))["jobs"][0]
+    log = job_log(repo, job["id"])
+    if "\x1b[" not in log or not clean(log):
+        print(f"::error::log of run {run_id} came back without its colour codes or empty ({len(log)} characters)")
+        return 1
+    print(f"Read run {run_id}: {len(log)} characters, answer would be {decide('', [job], log)}")
+    return 0
+
+
 def read(repo, run_id):
     jobs = json.loads(patient(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100"))["jobs"]
-    log = "".join(patient(f"repos/{repo}/actions/jobs/{j['id']}/logs") for j in jobs
+    log = "".join(job_log(repo, j["id"]) for j in jobs
                   if j.get("conclusion") in ("failure", "timed_out", "cancelled"))
     return jobs, log
 
@@ -164,5 +191,7 @@ def heal(repo, run_id, waits, sleep=time.sleep):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--self-test":
+        sys.exit(self_test(sys.argv[2]))
     pauses = [int(x) for x in (os.environ.get("HEAL_WAITS") or "300,1500").split(",")]
     sys.exit(heal(sys.argv[1], sys.argv[2], pauses))

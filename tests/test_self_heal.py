@@ -113,6 +113,21 @@ class HealTest(unittest.TestCase):
         self.assertEqual(self.run_heal([], touched=True)[:2], (0, 0))
 
 
+class LogTest(unittest.TestCase):
+    def test_new_gh_gets_the_flag(self):
+        with mock.patch.object(sh, "gh", return_value="log") as gh:
+            self.assertEqual(sh.job_log("o/r", 7), "log")
+        gh.assert_called_once_with("--allow-escape-sequences", "repos/o/r/actions/jobs/7/logs")
+
+    def test_old_gh_without_the_flag(self):
+        def gh(*args):
+            if args[0].startswith("--"):
+                raise RuntimeError("unknown flag: --allow-escape-sequences")
+            return "log"
+        with mock.patch.object(sh, "gh", gh), mock.patch.object(sh.time, "sleep"):
+            self.assertEqual(sh.job_log("o/r", 7), "log")
+
+
 class CoverageTest(unittest.TestCase):
     def test_every_scheduled_workflow_is_covered(self):
         left_out = {"Website watch (Telegram alert)",
