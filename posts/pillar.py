@@ -297,11 +297,13 @@ def entry_for(day, pillar, pid, meta, caption, res=None):
                         claim=meta.get("claim"), facebook=res.get("facebook"), instagram=res.get("instagram"))
 
 
-def build(day, cal, plan, feed_loader, weather=frost_hits):
+def build(day, cal, plan, feed_loader, weather=None):
     """-> (pillar, post) for the day, or (pillar, None) when it can't be built."""
     led = ledger.load()
     try:
-        hits = weather(day, cal) if cal.get("site", {}).get("pala") else []
+        # Looked up here, not as the default above: the tests' stand-in never took
+        # effect there, so every test run asked the live site (22 Dec 2026).
+        hits = (weather or frost_hits)(day, cal) if cal.get("site", {}).get("pala") else []
     except Exception as e:
         print(f"[pillar] weather check failed: {e}")
         hits = []
