@@ -15,6 +15,8 @@ from datetime import datetime, timedelta
 
 import requests
 
+import net_ipv4  # noqa: F401  (IPv4 only, see net_ipv4.py)
+
 from notify import annotate
 from telegram_broadcast import IST, SITE, STATES, fetch_state, state_prices
 
