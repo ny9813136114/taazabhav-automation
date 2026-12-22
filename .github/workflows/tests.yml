@@ -11,6 +11,10 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   test:
     runs-on: ubuntu-24.04  # ubuntu-latest is moving to Ubuntu 26 (Playwright 1.56 fails there; keep all jobs on one image)
@@ -41,3 +45,8 @@ jobs:
           # and tests must not depend on (or ever touch) the real secret.
           DATA_GOV_API_KEY: test-key-not-real
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Self-heal can read a real log with this runner's gh
+        # A pretend GitHub in the tests missed that the runner's gh refuses logs (22 Dec 2026).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 self_heal.py --self-test "$GITHUB_REPOSITORY"

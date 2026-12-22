@@ -26,9 +26,11 @@ def _get(tries=4, wait=90, sleep=time.sleep):
     # 21 Dec 2026: two slots in a day were skipped because the GitHub runner
     # briefly had no network route to the site ("[Errno 101] Network is
     # unreachable"). Connection errors now get a few more tries, ~5 min in all.
+    # 22 Dec 2026: some runners never get through (90s per try, 17 min lost). Give up
+    # on connecting after 15s, so self_heal.py moves the job to a fresh runner sooner.
     for i in range(tries):
         try:
-            r = requests.get(FEED_URL, timeout=90, headers={"User-Agent": "TaazaBhav-engine/1.0"})
+            r = requests.get(FEED_URL, timeout=(15, 90), headers={"User-Agent": "TaazaBhav-engine/1.0"})
             break
         except requests.exceptions.ConnectionError:
             if i == tries - 1:
