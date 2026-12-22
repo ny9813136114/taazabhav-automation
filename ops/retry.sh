@@ -27,6 +27,10 @@ for ((i = 1; i <= tries; i++)); do
     echo "::warning::try $i/$tries $why, trying again: $cmd"
     # A killed apt can leave a half-done dpkg state; repair it before the next try.
     if [[ "$cmd" == *apt-get* || "$cmd" == *--with-deps* ]]; then
+      # The time limit cannot kill apt itself (it runs as root), so a hung apt kept
+      # the dpkg lock and every later try failed (24 Nov, 4 Dec 2026). Stop it first.
+      sudo pkill -KILL -x apt-get || true
+      sudo pkill -KILL -x dpkg || true
       sudo dpkg --configure -a || true
     fi
     sleep "$wait_s"
