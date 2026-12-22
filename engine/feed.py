@@ -12,6 +12,8 @@ from pathlib import Path
 
 import requests
 
+import net_ipv4  # noqa: F401  (IPv4 only, see net_ipv4.py)
+
 FEED_URL = os.environ.get("ENGINE_FEED_URL", "https://taazabhav.com/api/yt-feed")
 STATE = Path("data/engine/published.json")
 
