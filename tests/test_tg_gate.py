@@ -66,6 +66,12 @@ class SiteWatchTest(unittest.TestCase):
             self.assertEqual(site_watch.main([]), 1)
             send.assert_called_once()
 
+    def test_no_send_does_not_alert(self):
+        with mock.patch.object(site_watch, "problems", return_value=["down"]), \
+             mock.patch.object(site_watch, "send") as send:
+            self.assertEqual(site_watch.main(["--no-send"]), 1)
+            send.assert_not_called()
+
     def test_runner_network_unreachable_is_not_down(self):
         err = OSError("Failed to establish a new connection: [Errno 101] Network is unreachable")
         with mock.patch.object(site_watch.requests, "get", side_effect=err):
