@@ -1,0 +1,54 @@
+name: Self-heal
+
+# 22 Dec 2026 (owner): repairs failed daily jobs by itself. See self_heal.py.
+# Starts only when a job below fails; a red run here means the problem needs a
+# code change. "Website watch" is left out (it retries itself and must alert),
+# "Tests" too (a red test is a real answer).
+# Add every new scheduled workflow to this list (tests/test_self_heal.py checks).
+on:
+  workflow_run:
+    types: [completed]
+    workflows:
+      - "Content Engine (4 series)"
+      - "Daily Tool Post (FB + IG)"
+      - "Daily Bhav Post (FB + IG)"
+      - "Yojana Posts (FB + IG carousels)"
+      - "Shaam ka Sawal (FB + IG comment)"
+      - "Kisan Mela Alerts"
+      - "Farmer Jawab Loop (comments -> P1/P2)"
+      - "Weekly 17 Posts and Stories (Review)"
+      - "Group Kit"
+      - "Somvar Meta Report"
+      - "Daily Telegram Mandi Bhav Broadcast"
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Id of a failed run to repair by hand"
+        required: true
+
+concurrency:
+  group: self-heal-${{ github.event.workflow_run.id || inputs.run_id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  heal:
+    # Only this repo's own timed runs, never one from a fork or a pull request.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      ((github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out') &&
+       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repair
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: python3 self_heal.py "$GITHUB_REPOSITORY" "$RUN_ID"
