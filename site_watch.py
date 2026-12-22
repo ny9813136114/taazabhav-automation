@@ -103,6 +103,9 @@ def main(argv):
         return 0
     text = "TaazaBhav WEBSITE ALERT\n\n" + "\n".join("• " + p for p in found) + f"\n\n{SITE}"
     annotate(text)
+    if "--no-send" in argv:
+        print("Problem seen; a second machine checks again before any alert.")
+        return 1
     try:
         send(text)
     except Exception as e:

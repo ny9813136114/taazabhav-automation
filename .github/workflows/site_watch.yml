@@ -18,7 +18,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 22 Dec 2026: some GitHub machines cannot reach Hostinger at all (connect
+  # timeouts or "Network is unreachable") while the site is up for everyone
+  # else. So the first machine only checks; a problem is confirmed by a second
+  # job on a fresh machine, and only that one sends the Telegram alert.
   watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      args: ${{ steps.a.outputs.args }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - id: a
+        name: Pick checks
+        run: |
+          args=""
+          if [ "${{ inputs.test }}" = "true" ]; then args="--test"; fi
+          # 04:20 UTC = 09:50 IST: yesterday's prices must be in by now.
+          if [ "$(date -u +%H)" = "04" ]; then args="$args --fresh"; fi
+          echo "args=$args" >> "$GITHUB_OUTPUT"
+      - name: Check the site (no alert from this machine)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          args="${{ steps.a.outputs.args }}"
+          case "$args" in *--test*) python site_watch.py $args ;; *) python site_watch.py $args --no-send ;; esac
+
+  confirm:
+    needs: watch
+    if: ${{ failure() && !contains(needs.watch.outputs.args, '--test') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -27,13 +60,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests
-      - name: Check the site
+      - name: Check again on a fresh machine, alert if still bad
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          args=""
-          if [ "${{ inputs.test }}" = "true" ]; then args="--test"; fi
-          # 04:20 UTC = 09:50 IST: yesterday's prices must be in by now.
-          if [ "$(date -u +%H)" = "04" ]; then args="$args --fresh"; fi
-          python site_watch.py $args
+        run: python site_watch.py ${{ needs.watch.outputs.args }}
