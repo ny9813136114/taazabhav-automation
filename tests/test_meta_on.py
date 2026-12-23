@@ -74,6 +74,26 @@ class IgSafeCopyTest(unittest.TestCase):
                 mock.patch.object(mp, "link_comment", return_value=(None, None)), \
                 mock.patch.object(mp, "comments_live", return_value=False), \
                 mock.patch.object(mp, "meta_stories", create=True, return_value={}):
-            out = mp.publish_all("/tmp/x.mp4", "cap")
+            out = mp.publish_all("/tmp/x.mp4", "cap", sleep=lambda _: None)
         self.assertEqual(seen, ["/tmp/x.mp4", "/tmp/x_ig.mp4"])
         self.assertEqual(out["instagram"], "ig1")
+
+
+class IgRetryWaitTest(unittest.TestCase):
+    def test_waits_between_tries_and_tries_five_times(self):
+        waits, calls = [], []
+
+        def always_fail(*a, **k):
+            calls.append(1)
+            raise mp.MetaError("Video upload failed: HTTP 400 -- ProcessingFailedError")
+        with mock.patch.object(mp, "page_credentials", return_value=("tok", "ig")), \
+                mock.patch.object(mp, "post_facebook_reel", return_value="fb1"), \
+                mock.patch.object(mp, "post_instagram_reel", side_effect=always_fail), \
+                mock.patch.object(mp, "ig_safe_copy", return_value="/tmp/x_ig.mp4"), \
+                mock.patch.object(mp, "comments_live", return_value=False), \
+                mock.patch.object(mp, "meta_stories", create=True, return_value={}):
+            out = mp.publish_all("/tmp/x.mp4", "cap", sleep=waits.append)
+        self.assertEqual(len(calls), 5)
+        self.assertEqual([w for w in waits if w >= 30], [30, 60, 120, 180])
+        self.assertIn("ProcessingFailedError", out["errors"][0])
+        self.assertEqual(out["facebook"], "fb1")
