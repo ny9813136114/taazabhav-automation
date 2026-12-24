@@ -1,0 +1,88 @@
+name: Kahani Reel (roz 12:30)
+
+# One story reel a day on YouTube + Facebook + Instagram (24 Dec 2026, owner:
+# old content paused, this instead, every day, without asking). Films wait in
+# kahani/films/; kahani/NIYAM.md says how a new one is made.
+# On time at 12:30 IST: the Supabase clock starts engine.yml (series D), which
+# calls this file. The two schedules below are backups; engine/slot_gate.py and
+# data/kahani/published.json keep it to one reel a day and no film twice.
+on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: auto
+  schedule:
+    - cron: "17 8 * * *"    # 13:47 IST
+    - cron: "47 10 * * *"   # 16:17 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = today's reel if not out yet; preview = only make the video (download it from the run); publish = post now"
+        type: choice
+        options: [auto, preview, publish]
+        default: preview
+
+concurrency:
+  group: taazabhav-kahani
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Latest state
+        run: git pull --ff-only origin main
+      - name: Once per slot
+        id: g
+        run: |
+          if [ "${{ inputs.mode || 'auto' }}" = "auto" ]; then
+            python3 -m engine.slot_gate check K
+            echo "gated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.g.outputs.run == 'true'
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+      - name: Install video tools
+        if: steps.g.outputs.run == 'true'
+        run: bash ops/install_ffmpeg.sh
+      - name: Install Python packages and browser
+        if: steps.g.outputs.run == 'true'
+        run: pip install -r requirements.txt && bash ops/retry.sh "python -m playwright install --with-deps chromium"
+      - name: Restore YouTube credentials
+        if: steps.g.outputs.run == 'true' && inputs.mode != 'preview'
+        run: |
+          echo "${{ secrets.YT_TOKEN_PICKLE_B64 }}" | base64 -d -i > token.pickle
+          echo "${{ secrets.YT_CLIENT_SECRET_B64 }}" | base64 -d -i > client_secret.json
+      - name: Make and post the reel
+        if: steps.g.outputs.run == 'true'
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          COMMENTS_LIVE: ${{ vars.COMMENTS_LIVE }}
+        run: python -m kahani.post ${{ inputs.mode == 'preview' && 'preview' || 'publish' }}
+      - name: Mark slot done
+        if: success() && steps.g.outputs.gated == 'true' && steps.g.outputs.run == 'true'
+        run: |
+          python3 -m engine.slot_gate done K
+          python3 -c "from kahani.post import push_state; push_state('Kahani: slot done')"
+      - name: Keep the video
+        if: always() && steps.g.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: kahani-${{ github.run_id }}-${{ github.run_attempt }}
+          path: engine-out/kahani.mp4
+          retention-days: 14
+          if-no-files-found: ignore

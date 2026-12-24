@@ -16,3 +16,6 @@ engine-out/
 shorts/props.json
 __pycache__/
 posts-out/
+
+# kahani: the finished sound of each film is kept, the working file is not
+kahani/films/*/voice.wav

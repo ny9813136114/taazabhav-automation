@@ -18,17 +18,23 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Old content paused?
+        id: p
+        run: python3 content_pause.py weekly17 | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.p.outputs.run == 'true'
         with:
           python-version: "3.11"
-      - run: pip install requests==2.* playwright==1.56.0 && bash ops/retry.sh "python -m playwright install --with-deps chromium"
+      - if: steps.p.outputs.run == 'true'
+        run: pip install requests==2.* playwright==1.56.0 && bash ops/retry.sh "python -m playwright install --with-deps chromium"
       - name: Generate feed, group copy and 9:16 Story previews
+        if: steps.p.outputs.run == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m posts.weekly17
       - name: Persist no-repeat history
-        if: always()
+        if: always() && steps.p.outputs.run == 'true'
         run: |
           git config user.name "TaazaBhav Bot"
           git config user.email "bot@taazabhav.com"
@@ -37,7 +43,7 @@ jobs:
           git pull --rebase
           git push
       - name: Save review package
-        if: always()
+        if: always() && steps.p.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: weekly17-${{ github.run_id }}

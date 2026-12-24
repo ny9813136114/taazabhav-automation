@@ -10,6 +10,7 @@ on:
     types: [completed]
     workflows:
       - "Content Engine (4 series)"
+      - "Kahani Reel (roz 12:30)"
       - "Daily Tool Post (FB + IG)"
       - "Daily Bhav Post (FB + IG)"
       - "Yojana Posts (FB + IG carousels)"

@@ -23,6 +23,7 @@ from pathlib import Path
 
 IST = timezone(timedelta(hours=5, minutes=30))
 SLOTS = {"A": (7, 30), "D": (12, 30), "Y": (12, 30), "C": (18, 30), "E": (18, 30), "B": (20, 30), "M": (17, 0), "V": (7, 30),
+         "K": (12, 30),  # kahani reel, 24 Dec 2026
          "P": (9, 30), "H": (14, 30), "YA": (7, 30), "YP": (18, 30)}  # P tool post, H bhav carousel, YA/YP yojana carousels (12 Nov 2026)  # M = MP Kisan Kalyan daily Meta Reel, 12 Nov 2026; IST (E = evening bhav, 3 Nov 2026)
 MAX_LATE = timedelta(hours=6)
 NIGHT = (23, 6)  # IST hours [23:00, 06:00): no posting
@@ -88,6 +89,9 @@ def main(argv):
         return 0
     fallback = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
     run, slot, note = decide(series, now, done, fallback)
+    from content_pause import paused
+    if paused(series):
+        run, note = False, "old content paused (content_pause.py)"
     print(f"[slot] {series} slot {slot}: {'run' if run else 'skip'} {note}".strip())
     if note in ("clock missed", "too late") and fallback:
         tell_owner(

@@ -30,11 +30,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Latest state
         run: git pull --ff-only origin ${{ github.ref_name }}  # main on schedule; a PR branch when previewing it
+      - name: Old content paused?
+        id: p
+        # The evening comment goes under the old daily posts. A manual run with another mode still works.
+        run: |
+          if [ "${{ inputs.mode || 'auto' }}" = "auto" ]; then python3 content_pause.py shaam | tee -a "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.p.outputs.run == 'true'
         with:
           python-version: "3.11"
-      - run: pip install requests==2.*
+      - if: steps.p.outputs.run == 'true'
+        run: pip install requests==2.*
       - name: Comment
+        if: steps.p.outputs.run == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -43,7 +51,7 @@ jobs:
           COMMENTS_LIVE: ${{ vars.COMMENTS_LIVE }}
         run: python -m posts.shaam ${{ (inputs.mode && inputs.mode != 'auto') && inputs.mode || '' }}
       - name: Commit state
-        if: always()
+        if: always() && steps.p.outputs.run == 'true'
         run: |
           git config user.name "TaazaBhav Bot"
           git config user.email "bot@taazabhav.com"

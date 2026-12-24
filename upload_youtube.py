@@ -32,7 +32,7 @@ def execute(request, waits=None, sleep=time.sleep):
             sleep(wait)
 
 
-def upload_video(video_path, title, description, tags, thumbnail_path=None, comment_text=None):
+def upload_video(video_path, title, description, tags, thumbnail_path=None, comment_text=None, category="25"):
     with open("token.pickle", "rb") as f:
         creds = pickle.load(f)
 
@@ -45,7 +45,7 @@ def upload_video(video_path, title, description, tags, thumbnail_path=None, comm
             "title": title,
             "description": description,
             "tags": tags,
-            "categoryId": "25",
+            "categoryId": category,
         },
         "status": {
             "privacyStatus": "public",

@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""The daily kahani reel: python -m kahani.post preview|publish
+
+Renders the next film, then posts it to YouTube, Facebook and Instagram.
+The film is marked as used and pushed BEFORE the first upload, so a run that
+dies halfway can never post the same film again. If every platform refused
+it, the mark is taken back and the film waits for the next run."""
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from kahani import queue as Q
+
+OUT = "engine-out/kahani.mp4"
+
+
+def push_state(msg):
+    """Raises when the state cannot be saved: then nothing may be posted."""
+    if os.environ.get("KAHANI_NO_GIT") == "1":
+        return
+    def git(*a, check=True):
+        return subprocess.run(["git", *a], check=check)
+    git("config", "user.name", "TaazaBhav Bot")
+    git("config", "user.email", "bot@taazabhav.com")
+    git("add", "data")
+    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+        return
+    git("commit", "-m", msg)
+    for i in range(4):
+        git("pull", "--rebase", "origin", "main")
+        if git("push", "origin", "HEAD:main", check=False).returncode == 0:
+            return
+    raise RuntimeError("could not save the posted-films list, so nothing was posted")
+
+
+def description(film):
+    tags = " ".join("#" + t.replace(" ", "") for t in film["hashtags"])
+    return f"{film['caption']}\n\n👉 {film['cta']}: https://{film['link']}\n\nस्रोत: {film['source']}\n\n{tags}"
+
+
+def to_youtube(path, film):
+    from engine.publish import add_to_playlists
+    from upload_youtube import upload_video
+    vid = upload_video(path, film["title"][:92] + " #Shorts", description(film), film["tags"], thumbnail_path=None, comment_text=film["comment"], category="27")
+    add_to_playlists("K", vid, print)
+    return vid
+
+
+def to_meta(path, film):
+    import meta_publish
+    if not meta_publish.enabled():
+        return {"facebook": None, "instagram": None, "errors": ["Meta: no token"]}
+    return meta_publish.publish_all(path, f"{film['title']}\n\n{description(film)}"[:2200], comment=film["comment"], what="Kahani reel")
+
+
+def publish(path, film, rows, now, youtube=to_youtube, meta=to_meta, push=push_state):
+    row = {"id": film["id"], "title": film["title"], "at": now.isoformat(timespec="minutes"), "youtube": None, "facebook": None, "instagram": None, "errors": []}
+    rows.append(row)
+    Q.save(rows)
+    push(f"Kahani: {film['id']} going out")
+    try:
+        row["youtube"] = youtube(path, film)
+    except Exception as e:
+        row["errors"].append(f"YouTube: {e}"[:300])
+    try:
+        r = meta(path, film)
+        row.update(facebook=r.get("facebook"), instagram=r.get("instagram"))
+        row["errors"] += [str(x)[:300] for x in r.get("errors") or []]
+    except Exception as e:
+        row["errors"].append(f"Meta: {e}"[:300])
+    if not (row["youtube"] or row["facebook"] or row["instagram"]):
+        rows.remove(row)
+        Q.save(rows)
+        push(f"Kahani: {film['id']} was refused everywhere, back in the queue")
+        raise RuntimeError("nothing was posted: " + " | ".join(row["errors"]))
+    Q.save(rows)
+    push(f"Kahani: {film['id']} posted")
+    return row
+
+
+def main(mode):
+    now = datetime.now(Q.IST)
+    rows = Q.load()
+    if mode == "publish" and any(r["at"][:10] == now.date().isoformat() for r in rows):
+        print("[kahani] today's reel is already out")
+        return 0
+    film = Q.pick(Q.films(), rows, now.date())
+    if not film:
+        raise RuntimeError("no kahani film is left to post: a new one must be made (kahani/NIYAM.md)")
+    from kahani.kit.render import video
+    Path(OUT).parent.mkdir(exist_ok=True)
+    video(film["dir"], OUT)
+    if mode != "publish":
+        print(f"[kahani] preview only: {film['id']}\n{film['title']}\n{description(film)}")
+        return 0
+    row = publish(OUT, film, rows, now)
+    left = len(Q.waiting(Q.films(), rows, now.date()))
+    print(f"[kahani] {json.dumps(row, ensure_ascii=False)}\n[kahani] {left} films left")
+    if row["errors"]:
+        print("::warning::" + " | ".join(row["errors"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "preview"))

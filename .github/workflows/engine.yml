@@ -18,6 +18,9 @@ name: Content Engine (4 series)
 # Repo variables: YOJANA_LIVE, BHAV_VIDEOS (above); BHAV_V2_LIVE, EVENING_BHAV,
 #   YT_SERIES (default "A,B,Y") only matter if bhav comes back.
 #
+# 24 Dec 2026 (owner): every series here is PAUSED (content_pause.py). The 12:30
+# start now posts the daily kahani reel instead: last job below, kahani.yml.
+#
 # Exact times come from the Supabase clock (ops/supabase-clock.sql), which
 # starts this workflow with mode "auto". GitHub's own schedule below starts
 # runs hours late, so it is only a backup: engine/slot_gate.py lets each
@@ -167,3 +170,11 @@ jobs:
             --data-urlencode chat_id="${TELEGRAM_CHAT_ID}" \
             --data-urlencode text="TaazaBhav ALERT: video engine (series ${{ steps.s.outputs.series }}) failed. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             || true
+
+  kahani:
+    # The clock's 12:30 IST start (series D) is on time every day, so the kahani reel uses it.
+    if: github.event.schedule == '0 7 * * *' || (inputs.series == 'D' && inputs.mode == 'auto')
+    uses: ./.github/workflows/kahani.yml
+    with:
+      mode: auto
+    secrets: inherit
