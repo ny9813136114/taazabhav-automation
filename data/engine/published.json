@@ -1625,6 +1625,20 @@
     "clip": "canal",
     "voice": "female"
    }
+  },
+  {
+   "series": "V",
+   "key": "Ujjain APMC",
+   "date": "2026-12-24",
+   "video": "XCHfqx4_Unw",
+   "title": "उज्जैन मंडी भाव आज | लहसुन, प्याज़, धान, आलू का पूरा हाल | 22 दिसंबर",
+   "scheme": "samachar",
+   "look": {
+    "story": 2,
+    "theme": 4,
+    "clip": "market",
+    "voice": "male"
+   }
   }
  ]
 }
