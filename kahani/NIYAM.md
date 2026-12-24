@@ -17,7 +17,7 @@ fact, big text (54 px or more; small print 34), something moving all the time, a
 
 **The kind of video changes too, not only the drawing** (owner, 24 Dec 2026: "ek jaisa content roz nahi jayega"): story, song, 12-second joke,
 rumour check, puzzle, phone demo, quick crop fix, radio play, silent film, government scheme, today's real prices. `kahani/order.json` is the
-posting order; two days in a row never have the same kind. `"ending"` in film.json: `question` (the rules below), `tool` (say what the tool
+posting order; never two days in a row the same kind, and never more than two animated stories (films 1 to 30) in a row. `"ending"` in film.json: `question` (the rules below), `tool` (say what the tool
 does for them, show the address, no riddle) or `fun` (a complete video, only a small `taazabhav.com` at the end, no request to visit).
 Most new films should be `tool` or `fun`. web.json is needed for all of them.
 Only for a film with `"strip": true` (a few of them) the kit adds a strip at the top (y 28 to 92) from second 3: first "a question is coming", then the film's address,
