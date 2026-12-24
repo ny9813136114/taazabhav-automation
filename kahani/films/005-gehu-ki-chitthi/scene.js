@@ -1,0 +1,65 @@
+// "गेहूँ की चिट्ठी": one long letter. An ink pen draws each picture line by line while the plant writes home.
+// Nothing pops or bounces: a line is drawn, then the paper scrolls down from the leaf to the root and back up to the sun.
+const L = LINES, INKC = '#2b2f5b', PAP = '#f1e3c4', GRN = '#4f7a3a', BLU = '#3d7ea6', RED = '#a8412f', BRN = '#8a5a34';
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), p = (t, a, d) => cl((t - a) / d), io = x => x * x * (3 - 2 * x);
+const W = (i, w) => { const h = L[i].words.find(x => x[1].includes(w)); return h ? h[0] : L[i].s; };
+const R = i => { const x = Math.sin(i * 127.1 + 3.3) * 43758.5; return x - Math.floor(x); };           // fixed "random"
+// draw a path from a to a+d seconds, like a pen; a faint second stroke makes it hand-made
+const pen = (d, t, a, dur, w = 6, c = INKC, o = 1) => { const k = io(p(t, a, dur)); if (k <= 0) return ''; const s = `pathLength="1" stroke-dasharray="1.02" stroke-dashoffset="${(1.02 * (1 - k)).toFixed(4)}" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<path d="${d}" ${s} stroke-width="${w}" opacity="${o}"/><path d="${d}" ${s} stroke-width="${w * .4}" opacity="${o * .45}" transform="translate(4 -3)"/>`; };
+const wash = (d, k, c, o = .35) => k > 0 ? `<path d="${d}" fill="${c}" opacity="${(o * k).toFixed(3)}"/>` : '';
+const g = (x, y, r, s, b) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${b}</g>`;
+// handwriting: a line is uncovered from left to right in step with the voice
+let uid = 0;
+const write = (s, x, y, z, t, a, d, c = INKC, w = 400, mid = false) => { const k = p(t, a, d); if (k <= 0) return ''; const id = 'c' + uid++, x0 = mid ? 40 : x - 20, len = mid ? 1000 : 1040 - x;
+  return `<clipPath id="${id}"><rect x="${x0}" y="${y - z * 1.3}" width="${len * k}" height="${z * 1.9}"/></clipPath><text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" fill="${c}" clip-path="url(#${id})" ${mid ? 'text-anchor="middle"' : ''}>${s}</text>`; };
+
+// ----- the world, 1080 wide, drawn once: sky y 0..900, ground at 1000, roots below to 2600
+const GY = 1000;
+const leaf = (x, y, dx, dy, b) => `M${x} ${y}Q${x + dx * .45} ${y - dy * b} ${x + dx} ${y - dy}`;
+const plant = (t, grow, a, wave, droop) => { const s = Math.sin(t * 1.5) * 7 * wave; let o = '';
+  const lv = [[0, 0, -150, 250, 1.35], [0, -30, 170, 300, 1.3], [0, -60, -70, 400, 1.1], [0, -40, 60, 360, 1.15]];
+  lv.forEach(([x, y, dx, dy, b], i) => { const D = droop * (60 + i * 22), d = `M0 0Q${dx * .3 + s * .4} ${-dy * b * .8} ${dx + s + Math.sign(dx) * D * .5} ${-dy + D}`; o += pen(d, t, a + i * .35, .8, 13, droop > .5 ? '#8d8a3a' : GRN, .9) + pen(d, t, a + .1 + i * .35, .8, 4); });
+  for (let i = 0; i < Math.ceil(grow * 6); i++) { const side = i % 2 ? 1 : -1, k = cl(grow * 6 - i), h = (230 + i * 24) * k; o += `<path d="M${side * (18 + i * 9)} 0Q${side * (60 + i * 16)} ${-h * .7} ${side * (105 + i * 32) + s} ${-h}" fill="none" stroke="${GRN}" stroke-width="11" stroke-linecap="round" opacity=".85"/>`; }
+  return o; };
+const ear = (x, y, s, t, k) => k <= 0 ? '' : g(x, y, Math.sin(t * 1.6 + x) * 4, s * k, `<path d="M0 0V-250" stroke="${BRN}" stroke-width="8" fill="none"/>` + [...Array(7)].map((_, i) => `<path d="M0 ${-250 - i * 34}q-36 -12 -30 -56q34 12 30 56q36 -12 30 -56q-34 12 -30 56" fill="#e0ac3c" stroke="${INKC}" stroke-width="4"/><path d="M-30 ${-306 - i * 34}l-26 -62M30 ${-306 - i * 34}l26 -62" stroke="${INKC}" stroke-width="3"/>`).join(''));
+const seedRoots = (t, a) => [[-60, 260, -150, 520], [30, 300, 20, 640], [90, 240, 170, 480]].map(([cx, cy, x, y], i) => pen(`M0 150Q${cx} ${cy} ${x} ${y}`, t, a + i * .3, 1.2, 4, INKC, .75) + [1, 2, 3, 4].map(k => { const q = k / 5, X = 2 * q * (1 - q) * cx + q * q * x, Y = 150 * (1 - q) ** 2 + 2 * q * (1 - q) * cy + q * q * y; return pen(`M${X} ${Y}l${k % 2 ? 34 : -34} 34`, t, a + 1 + i * .3 + k * .08, .4, 3, INKC, .5); }).join('')).join('');
+const crown = (t, a, wet) => [-1, 1, -1, 1, -1, 1, -1].map((s, i) => { const x = s * (70 + i * 34), y = 90 + i * 30; return pen(`M0 34Q${x * .7} ${20 + i * 8} ${x} ${y}T${x * 1.5} ${y + 150 + i * 14}`, t, a + i * .22, 1, 15, wet > i / 7 ? BLU : RED, .9) + pen(`M0 34Q${x * .7} ${20 + i * 8} ${x} ${y}T${x * 1.5} ${y + 150 + i * 14}`, t, a + .1 + i * .22, 1, 4); }).join('');
+const soil = (t, a) => pen(`M-40 ${GY}Q200 ${GY - 22} 420 ${GY + 6}T820 ${GY - 6}T1140 ${GY + 4}`, t, a, 1.3, 7) + [...Array(70)].map((_, i) => { const x = R(i) * 1080, y = GY + 60 + R(i + 99) * 1500, z = 4 + R(i + 7) * 13; return t > a + .5 + R(i + 40) * 1.4 && Math.abs(x - 540) > 70 ? `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${z.toFixed(1)}" ry="${(z * .7).toFixed(1)}" fill="none" stroke="${BRN}" stroke-width="3" opacity=".5"/>` : ''; }).join('');
+const sun = (t, a) => pen('M930 300a86 86 0 1 1 -172 0a86 86 0 1 1 172 0', t, a, 1, 7, '#d08a2c') + [...Array(10)].map((_, i) => { const n = i * .628 + t * .08; return pen(`M${844 + Math.cos(n) * 112} ${300 + Math.sin(n) * 112}L${844 + Math.cos(n) * 150} ${300 + Math.sin(n) * 150}`, t, a + .8 + i * .05, .3, 6, '#d08a2c'); }).join('');
+const baba = (x, y, s, t, a, hand) => g(x, y, Math.sin(t * 1.4) * .8, s, wash('M-120 0Q-140 -330 0 -350Q140 -330 120 0Z', p(t, a + .6, .8), '#d9c7a0', .8) + pen('M-120 0Q-150 -320 -40 -350M120 0Q150 -320 40 -350M-120 0H120', t, a, .9, 7) + wash('M-70 -420a74 80 0 1 0 148 0a74 80 0 1 0 -148 0Z', p(t, a + .7, .6), '#c98f62', .75) + pen('M-70 -420a74 80 0 1 0 148 0a74 80 0 1 0 -148 0', t, a + .3, .8, 7) +
+  wash('M-96 -450Q-110 -570 10 -570Q120 -560 98 -446Q0 -500 -96 -450Z', p(t, a + .8, .6), RED, .75) + pen('M-96 -450Q-110 -570 10 -570Q120 -560 98 -446Q0 -500 -96 -450M-80 -490Q10 -560 92 -480M-60 -530Q20 -570 70 -530', t, a + .5, .9, 7) + wash('M-70 -346Q0 -296 74 -346L120 -300Q0 -236 -118 -300Z', p(t, a + 1, .6), GRN, .7) + pen('M-70 -346Q0 -296 74 -346M-118 -300Q0 -236 120 -300M-60 -276L-84 -150L-50 -160L-36 -262M0 -250V-60', t, a + .8, .9, 6) + [0, 1, 2].map(i => pen(`M-6 ${-200 + i * 50}h12`, t, a + 1.4, .2, 9)).join('') + pen('M-34 -424q12 -14 26 0M20 -424q12 -14 26 0M-40 -372Q-10 -396 6 -376Q22 -396 52 -372', t, a + .9, .6, 7) + (p(t, a + 1.3, .1) ? `<path d="M-12 -356Q6 ${-352 + 26 * (L.some(l => l.who === 'kisan' && t >= l.s && t <= l.e) ? VOICE[Math.floor(t * 24)] || 0 : .1)} 24 -356" fill="${RED}" stroke="${INKC}" stroke-width="5"/>` : '') + pen(hand ? 'M110 -260Q210 -250 250 -150' : 'M110 -260Q190 -330 170 -430', t, a + .8, .6, 26, '#c98f62') + pen(hand ? 'M110 -260Q210 -250 250 -150' : 'M110 -260Q190 -330 170 -430', t, a + .9, .6, 6));
+
+function frame(t) {
+  uid = 0; const s = i => L[i].s, water = p(t, s(6) - 1.1, 2.6), wetTop = s(6) - 1.4;
+  // paper scroll: leaf -> root -> leaf -> field
+  const dn = io(p(t, W(1, 'नीचे') - .3, 1.8)), up1 = io(p(t, s(3) - .4, 1.6)), end = t >= s(7) - .45;
+  const cam = 250 - 620 * dn + 620 * up1 - (t >= wetTop ? 330 * io(p(t, wetTop, 1.2)) : 0);
+  let o = `<defs><filter id="pap" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .18  0 0 0 .55 -.17"/></filter><radialGradient id="v" cx=".5" cy=".46" r=".78"><stop offset=".6" stop-color="#7a4a1c" stop-opacity="0"/><stop offset="1" stop-color="#7a4a1c" stop-opacity=".5"/></radialGradient></defs><rect width="1080" height="1920" fill="${PAP}"/>`;
+  const thirst = io(p(t, W(3, 'प्यास') - .2, .8)) * (1 - water);
+  if (!end) {
+    let w = sun(t, .9) + soil(t, .1) + wash(`M-20 ${GY + 6}H1100V2700H-20Z`, p(t, .8, 1.5), BRN, .13);
+    w += wash(`M-20 ${GY + 6}H1100V${GY + 6 + 760 * io(water)}Q540 ${GY + 60 + 800 * io(water)} -20 ${GY + 6 + 730 * io(water)}Z`, water > 0 ? 1 : 0, BLU, .28);
+    const dig = p(t, W(1, 'ताज') - .1, .3), tl = p(t, W(2, 'कल्ले') - .6, 1.6);
+    w += g(540, GY, 0, 1.12, seedRoots(t, W(1, 'नीचे')) + (dig ? crown(t, W(1, 'ताज') - .1, water) : '') + pen('M0 0V150M-24 150q24 -26 48 0q-24 40 -48 0', t, .6, .6, 7, BRN) + plant(t, .33 * io(tl) + .67 * io(p(t, s(6) + 1, 2.6)), .7, 1, thirst));
+    if (dig) w += write('← ताज जड़', 712, GY + 84, 64, t, W(1, 'ताज'), .7, RED, 700) + pen(`M760 ${GY + 108}Q850 ${GY + 122} 950 ${GY + 104}`, t, W(1, 'ताज') + .6, .5, 6, RED);
+    if (tl > 0 && t < W(3, 'बालियाँ') - .7) w += write('नए कल्ले', 96, GY - 330, 78, t, W(2, 'कल्ले'), .6, GRN, 700);
+    // the thirst: three dry drops drawn and crossed; then the harvest she promises, in faint pencil
+    if (t >= W(3, 'बालियाँ') - .8 && t < s(5) + .5) { const k = io(p(t, W(3, 'बालियाँ') - .6, 1)) * (1 - io(p(t, s(4) + .3, 1.4)) * .72); w += `<g opacity="${(.2 + .7 * k).toFixed(2)}">` + [150, 330, 760, 930].map((x, i) => ear(x, GY, .92 + i % 2 * .12, t, k)).join('') + '</g>'; }
+    if (water > 0) for (let i = 0; i < 26; i++) { const q = ((t * .8 + R(i)) % 1), x = 60 + R(i + 5) * 960; w += `<path d="M${x} ${GY - 10 + q * 620}q-11 20 0 28q11 -8 0 -28" fill="${BLU}" opacity="${(.8 * (1 - q) * water).toFixed(2)}"/>`; w += i < 9 ? pen(`M${-20 + i * 130} ${GY - 16 + Math.sin(t * 4 + i) * 6}q32 -16 64 0t64 0`, t, wetTop + .3 + i * .1, .4, 6, BLU) : ''; }
+    o += `<g transform="translate(0 ${cam.toFixed(1)})">${w}</g>`;
+    if (t >= s(5) - .3 && t < s(6) - .55) { const k = io(p(t, s(5) - .3, .5)) * (1 - io(p(t, s(6) - 1.1, .5))); o += `<g opacity="${k}"><rect width="1080" height="1920" fill="${PAP}"/>` + baba(300, 1450, 1.5, t, s(5) - .3, true) + g(745, 1330, Math.sin(t * 50) * (t > s(5) + 1.6 ? 1.2 : 0), 1, pen('M-130 120V-40H60V-110H130V120ZM-90 -40V-90H20V-40M130 -70H240V40', t, s(5) + .2, 1.2, 9) + wash('M-130 120V-40H60V-110H130V120Z', p(t, s(5) + 1, .6), BLU, .5) + [...Array(12)].map((_, i) => { const q = (t * 1.6 + i / 12) % 1; return t > s(5) + 1.7 ? `<circle cx="${240 + q * 60 + R(i) * 24}" cy="${40 + q * q * 250}" r="${10 + R(i) * 9}" fill="${BLU}" opacity=".7"/>` : ''; }).join('')) + '</g>'; }
+  } else { const a = s(7) - .45;
+    o += [90, 230, 850, 990].map((x, i) => ear(x, 1560, .95 + i % 2 * .2, t, io(p(t, a + i * .15, .9)))).join('') + baba(500, 1540, 1.5, t, a, false) + pen('M-20 1562Q300 1540 560 1566T1120 1556', t, a, .9, 8); }
+  // the letter itself: a strip of the same paper at the top
+  const card = (rows, a, b, y = 210, z = 82, hold = 0) => { if (t < a - .1 || t > b + hold) return ''; const n = rows.length, d = (b - a) * .62 / n; return rows.map((r, i) => write(r[0] ?? r, 540, y + i * z * 1.34, r[1] || z, t, a + i * d, d, r[2] || INKC, 700, true)).join(''); };
+  const back = !end ? `<path d="M0 0H1080V478Q900 496 700 474T320 484T0 470Z" fill="${PAP}"/><path d="M0 478Q180 492 380 476T760 482T1080 474" fill="none" stroke="${INKC}" stroke-width="3" opacity=".25"/>` : '';
+  o += back + (t < s(5) - .2 || t > s(6) - .4 ? `<g stroke="${BLU}" stroke-width="2" opacity=".28">${[238, 348, 458].map(y => `<path d="M50 ${y}H1030"/>`).join('')}</g>` : '');
+  o += card([['प्यारे बाबा,', 120, RED], ['आज मैं 3 हफ़्ते की हो गई', 74]], s(0), s(1) - .1, 226) + card([['ऊपर से मैं', 82], ['छोटी सी दिखती हूँ', 92]], s(1), W(1, 'नीचे') - .3) + card([['पर नीचे, मिट्टी में', 80], ['ताज जड़ निकल रही है', 90, RED]], W(1, 'नीचे') - .1, s(2) - .1) +
+    card([['यही जड़ ज़िंदगी भर', 82], ['पानी पिलाएगी', 100, BLU]], s(2), W(2, 'इसी') - .2) + card([['इसी से नए कल्ले', 90], ['फूटेंगे', 104, GRN]], W(2, 'इसी'), s(3) - .1) + card([['बाबा, बस आज', 82], ['प्यास लगी है', 112, RED]], s(3), W(3, 'अभी') - .1) + card([['अभी पानी मिला तो', 80], ['बालियाँ भर दूँगी', 104, '#a8741a']], W(3, 'अभी'), s(4) - .1) +
+    card([['देर हुई तो नुकसान', 82], ['मेरी पैदावार का होगा', 88, RED]], s(4), s(5) - .2) + card([['अरे बिटिया!', 118, RED], ['मोटर अभी चलाता हूँ', 84]], s(5), s(6) - .5, 240) + card([['बस हल्का पानी, बाबा', 84, BLU], ['डुबाना मत!', 112, RED]], s(6), W(6, 'तुम्हारी') - .2) + card([['तुम्हारी,', 84], ['गेहूँ', 140, GRN]], W(6, 'तुम्हारी') - .1, s(7) - .4, 205, 116);
+  if (end) o += card([['आपके गेहूँ की', 92], ['उम्र कितने दिन है?', 104, RED]], s(7) - .3, s(7) + 3.6, 230, 88, 9) .replace(/$/, '') + write('taazabhav.com/gehu-ki-kheti', 540, 545, 70, t, s(7) + 1.4, 1, BLU, 700, true) + pen('M130 580Q540 604 950 574', t, s(7) + 2.3, .6, 6, BLU) + `<rect x="0" y="1590" width="1080" height="330" fill="${BRN}" opacity=".14"/><text x="540" y="1668" font-size="42" text-anchor="middle" fill="${INKC}" opacity="${p(t, s(7), .6)}">पहली सिंचाई: बुवाई के करीब 3 हफ़्ते (15-25 दिन)</text><text x="540" y="1726" font-size="37" text-anchor="middle" fill="${INKC}" opacity="${p(t, s(7), .6)}">मिट्टी और मौसम देखकर · पात्र काल्पनिक</text>`;
+  // the pen itself follows the first words
+  if (t < s(1)) { const k = p(t, s(0), 1.1), k2 = p(t, s(0) + 1.1, 1.1), x = k2 > 0 ? 80 + 900 * k2 : 240 + 560 * k, y = k2 > 0 ? 340 : 230; if (t < s(0) + 2.4) o += g(x, y + Math.sin(t * 26) * 7, 0, 1, `<path d="M0 0L26 -44L190 -250L232 -214L64 -14Z" fill="${INKC}"/><path d="M0 0L26 -44L64 -14Z" fill="#c9a24a"/>`); }
+  return o + `<rect width="1080" height="1920" filter="url(#pap)" opacity=".5"/><rect width="1080" height="1920" fill="url(#v)"/>`;
+}
