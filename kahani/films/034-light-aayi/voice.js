@@ -1,0 +1,2 @@
+const LINES=[];
+const VOICE=[];

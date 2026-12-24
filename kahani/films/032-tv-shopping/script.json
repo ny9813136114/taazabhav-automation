@@ -1,0 +1,20 @@
+{"seconds": 43,
+ "voices": {
+  "host": {"voice": "hi-IN-MadhurNeural", "rate": "+34%", "pitch": "+16Hz", "level": 0.19, "fx": "highpass=f=170,acompressor=threshold=0.08:ratio=5,equalizer=f=2800:t=q:w=1.2:g=5"},
+  "flat": {"voice": "hi-IN-MadhurNeural", "rate": "+0%", "pitch": "-8Hz", "level": 0.15, "fx": "highpass=f=120"},
+  "terms": {"voice": "hi-IN-MadhurNeural", "rate": "+72%", "pitch": "-2Hz", "level": 0.16, "fx": "highpass=f=250,lowpass=f=5000"},
+  "bua": {"voice": "hi-IN-SwaraNeural", "rate": "+10%", "pitch": "-8Hz", "level": 0.17, "fx": "highpass=f=170"}},
+ "lines": [
+  {"who": "host", "text": "क्या आप भी डीज़ल भर-भर के परेशान हैं?", "at": 0.15},
+  {"who": "host", "text": "तो पेश है, सूरज! हाँ हाँ, असली सूरज!", "gap": 0.35},
+  {"who": "host", "text": "रोज़ सुबह घर पर डिलीवरी, पसंद न आए तो शाम को अपने आप वापस!", "gap": 0.2},
+  {"who": "bua", "text": "पहले मेरा पंप धुआँ उगलता था। अब धूप पीता है!", "gap": 0.35},
+  {"who": "host", "text": "और धूप का दाम? बिल्कुल मुफ़्त!", "gap": 0.3},
+  {"who": "bua", "text": "और सोलर पंप का?", "gap": 0.35},
+  {"who": "flat", "text": "वो... मुफ़्त नहीं है।", "gap": 0.7},
+  {"who": "host", "text": "लेकिन रुकिए! पीएम कुसुम योजना में, सौ में से तीस रुपये केंद्र सरकार देती है!", "gap": 0.55},
+  {"who": "host", "text": "पहाड़ी, पूर्वोत्तर और द्वीप वाले राज्यों में, पचास!", "gap": 0.2},
+  {"who": "terms", "text": "शर्तें लागू। राज्य का हिस्सा हर राज्य में अलग है, अपने राज्य के सरकारी पोर्टल पर देखें, बाक़ी पैसा किसान का।", "gap": 0.2},
+  {"who": "host", "text": "मान लो राज्य ने भी तीस दिए, तो सौ में आपकी जेब से कितने?", "gap": 0.35},
+  {"who": "host", "text": "जवाब देखिए: ताज़ा भाव डॉट कॉम, स्लैश बत्तीस!", "gap": 0.25}
+ ]}

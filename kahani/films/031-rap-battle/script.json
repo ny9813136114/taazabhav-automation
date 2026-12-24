@@ -1,0 +1,279 @@
+{
+ "seconds": 36,
+ "voices": {
+  "mc3": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+3%"
+  },
+  "u23": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+23%"
+  },
+  "u18": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+18%"
+  },
+  "u15": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+15%"
+  },
+  "u-8": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "-8%"
+  },
+  "u8": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+8%"
+  },
+  "u-12": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "-12%"
+  },
+  "u36": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+36%"
+  },
+  "u-2": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "-2%"
+  },
+  "g19": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+19%"
+  },
+  "g15": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+15%"
+  },
+  "g22": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+22%"
+  },
+  "g50": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+50%"
+  },
+  "g44": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+44%"
+  },
+  "u51": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+51%"
+  },
+  "u-5": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "-5%"
+  },
+  "g49": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+49%"
+  },
+  "g3": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+3%"
+  },
+  "u42": {
+   "voice": "hi-IN-MadhurNeural",
+   "pitch": "+10Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=2500:t=q:w=1:g=4",
+   "rate": "+42%"
+  },
+  "g28": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+28%"
+  },
+  "g47": {
+   "voice": "hi-IN-SwaraNeural",
+   "pitch": "-22Hz",
+   "level": 0.19,
+   "fx": "acompressor=threshold=0.1:ratio=4,equalizer=f=180:t=q:w=1:g=5",
+   "rate": "+47%"
+  }
+ },
+ "lines": [
+  {
+   "who": "mc3",
+   "text": "यूरिया बनाम गोबर!",
+   "at": 0.0
+  },
+  {
+   "who": "u23",
+   "text": "सफ़ेद मेरा सूट है,",
+   "at": 1.333
+  },
+  {
+   "who": "u18",
+   "text": "सुपरफ़ास्ट मेरी चाल!",
+   "at": 2.667
+  },
+  {
+   "who": "u15",
+   "text": "पौधा मुझको देख ले,",
+   "at": 4.0
+  },
+  {
+   "who": "u-8",
+   "text": "हरे हो जाएँ गाल!",
+   "at": 5.333
+  },
+  {
+   "who": "u8",
+   "text": "तू गोबर का ढेर है,",
+   "at": 6.667
+  },
+  {
+   "who": "u-12",
+   "text": "मक्खी तेरी यार!",
+   "at": 8.0
+  },
+  {
+   "who": "u36",
+   "text": "मैं बोरी में वी आई पी,",
+   "at": 9.333
+  },
+  {
+   "who": "u-2",
+   "text": "तू तसले पे सवार!",
+   "at": 10.667
+  },
+  {
+   "who": "g19",
+   "text": "तू तो है मेहमान बेटा,",
+   "at": 12.0
+  },
+  {
+   "who": "g15",
+   "text": "पानी संग बह जाता!",
+   "at": 13.333
+  },
+  {
+   "who": "g22",
+   "text": "मिट्टी की सेहत से है,",
+   "at": 14.667
+  },
+  {
+   "who": "g15",
+   "text": "मेरा पुराना नाता!",
+   "at": 16.0
+  },
+  {
+   "who": "g50",
+   "text": "साल-दर-साल बस तू ही तू,",
+   "at": 17.333
+  },
+  {
+   "who": "g15",
+   "text": "मिट्टी पड़ी बीमार!",
+   "at": 18.667
+  },
+  {
+   "who": "g44",
+   "text": "पचास साल की जाँच कहे,",
+   "at": 20.0
+  },
+  {
+   "who": "g19",
+   "text": "अकेला तू गुनहगार!",
+   "at": 21.333
+  },
+  {
+   "who": "u51",
+   "text": "बात में तेरी दम है दादी,",
+   "at": 22.667
+  },
+  {
+   "who": "u-5",
+   "text": "चल मिला ले हाथ!",
+   "at": 24.0
+  },
+  {
+   "who": "g49",
+   "text": "तेरी तेज़ी, मेरी ताक़त,",
+   "at": 25.333
+  },
+  {
+   "who": "g3",
+   "text": "खेत में दोनों साथ!",
+   "at": 26.667
+  },
+  {
+   "who": "u42",
+   "text": "कौन सी खाद, कितनी बोरी?",
+   "at": 28.0
+  },
+  {
+   "who": "u15",
+   "text": "फ़सल और एकड़ डाल!",
+   "at": 29.333
+  },
+  {
+   "who": "g28",
+   "text": "ताज़ा भाव डॉट कॉम,",
+   "at": 30.667
+  },
+  {
+   "who": "g47",
+   "text": "स्लैश इकतीस, हिसाब निकाल!",
+   "at": 32.0
+  }
+ ]
+}
