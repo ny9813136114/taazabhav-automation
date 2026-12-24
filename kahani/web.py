@@ -30,8 +30,9 @@ def problems(w):
 
 
 def gather(root=Q.FILMS):
-    rows = []
-    for f in Q.films(root):
+    rows, films = [], Q.films(root)
+    days = Q.plan(films)
+    for f in films:
         p = Path(f["dir"]) / "web.json"
         if not p.exists():
             raise ValueError(f"{f['id']}: web.json missing")
@@ -39,8 +40,8 @@ def gather(root=Q.FILMS):
         bad = problems(w)
         if bad:
             raise ValueError(f"{f['id']}: " + "; ".join(bad))
-        rows.append({"n": number(f["id"]), "genre": f["genre"], **{k: w[k] for k in KEYS}, "options": [{k: o[k] for k in ("t", "ok", "say")} for o in w["options"]]})
-    return rows
+        rows.append({"n": number(f["id"]), "day": days.get(f["id"], f.get("on", "2099-01-01")), "genre": f["genre"], **{k: w[k] for k in KEYS}, "options": [{k: o[k] for k in ("t", "ok", "say")} for o in w["options"]]})
+    return sorted(rows, key=lambda r: r["n"])
 
 
 def text(rows):

@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Which kahani film posts next. A film never posts twice.
 
-kahani/films/<number-name>/film.json, in name order. A film with "on":
+kahani/films/<number-name>/film.json, in the order of kahani/order.json (film
+numbers; two days in a row never have the same kind of video), then the rest by
+number. A film with "on":
 "YYYY-MM-DD" (a festival, a last date) posts only on that day."""
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -12,11 +14,26 @@ FILMS = Path("kahani/films")
 STATE = Path("data/kahani/published.json")
 
 
+ORDER = Path("kahani/order.json")
+START = date(2026, 12, 24)
+
+
 def films(root=FILMS):
     out = []
     for p in sorted(Path(root).glob("*/film.json")):
         f = json.loads(p.read_text(encoding="utf-8"))
         out.append({**f, "id": p.parent.name, "dir": str(p.parent)})
+    order = {n: i for i, n in enumerate(json.loads(ORDER.read_text()))}
+    return sorted(out, key=lambda f: (order.get(int(f["id"][:3]), 9999), f["id"]))
+
+
+def plan(all_films):
+    """-> {id: day it is due}, one a day from the first reel."""
+    rows, out, day = [], {}, START
+    while (f := pick(all_films, rows, day)) and len(out) < 1000:
+        out[f["id"]] = day.isoformat()
+        rows.append({"id": f["id"]})
+        day += timedelta(days=1)
     return out
 
 

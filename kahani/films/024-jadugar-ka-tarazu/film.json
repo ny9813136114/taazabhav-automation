@@ -1,20 +1,71 @@
 {
  "title": "गिली गिली छू! बोरी से 2 किलो ग़ायब… जादूगर कैसे पकड़ा गया?",
- "seconds": 48, "fps": 24, "font": {"name": "Sarala", "weights": [400, 700]},
+ "seconds": 48,
+ "fps": 24,
+ "font": {
+  "name": "Sarala",
+  "weights": [
+   400,
+   700
+  ]
+ },
  "story": "जादूगर का तराज़ू और ग़ायब होते 2 किलो",
- "genre": "जादू का शो", "design": "ताश के पत्ते", "animation": "पत्ते पलटते हैं", "music": "जादू की घंटियाँ",
+ "genre": "जादू का शो",
+ "design": "ताश के पत्ते",
+ "animation": "पत्ते पलटते हैं",
+ "music": "जादू की घंटियाँ",
  "caption": "50 किलो की बोरी काँटे पर रखी, और 2 किलो ग़ायब! जादू नहीं, तराज़ू की चाल थी।\n\nतौल से पहले तराज़ू के 3 पत्ते पलटो:\n1. ज़ीरो: ख़ाली काँटा ज़ीरो दिखाए\n2. सरकारी मुहर: उस पर तिमाही और साल देखो\n3. जाँच का प्रमाणपत्र: इलेक्ट्रॉनिक काँटे की दोबारा जाँच हर 12 महीने में होती है\n\nबिना जाँच और मुहर वाले काँटे से ख़रीद-बिक्री की तौल क़ानूनन मना है। गड़बड़ लगे तो ज़िला विधिक माप विज्ञान (बाट-माप) कार्यालय या उपभोक्ता हेल्पलाइन 1915 पर बताएँ।\n\nअब सवाल: हर बोरी से 2 किलो, तो 30 बोरी में कितना माल उड़ता? जवाब: taazabhav.com/24",
- "cta": "अपनी मंडी पर्ची का वज़न और कटौती जाँचें", "link": "taazabhav.com/mandi-hisab",
+ "cta": "अपनी मंडी पर्ची का वज़न और कटौती जाँचें",
+ "link": "taazabhav.com/mandi-hisab",
  "comment": "👉 30 बोरी में कितना माल उड़ता? जवाब और अपनी पर्ची की जाँच (मुफ़्त): https://taazabhav.com/24\n\nआपने आख़िरी बार काँटे पर मुहर कब देखी थी?",
  "source": "विधिक माप विज्ञान अधिनियम 2009 और सामान्य नियम 2011; दिल्ली और मेघालय के बाट-माप विभाग। पात्र काल्पनिक।",
  "facts": [
-  {"fact": "लेन-देन में इस्तेमाल होने वाले बाट और काँटे का सत्यापन और मुहर ज़रूरी; बिना सत्यापन के इस्तेमाल पर दंड", "source": "Legal Metrology Act 2009, धारा 24 और 33: indiacode.nic.in/bitstream/123456789/2102/1/2009l.pdf; weightnmeasures.delhi.gov.in/faqs (अंश 24 दिसंबर 2026 को खोज में पढ़े)"},
-  {"fact": "इलेक्ट्रॉनिक काँटे की दोबारा जाँच हर 12 महीने में", "source": "Legal Metrology (General) Rules 2011, नियम 27(2): emaap.gov.in/gatc/faqs; megweights.gov.in/faqs.html; weightnmeasures.delhi.gov.in/faqs"},
-  {"fact": "मुहर पर सत्यापन की तिमाही और साल दर्ज होते हैं", "source": "weightnmeasures.delhi.gov.in/faqs; megweights.gov.in/faqs.html"},
-  {"fact": "प्रमाणपत्र काँटे वाली जगह पर सामने टाँगना होता है (राज्य के नियम)", "source": "Delhi Legal Metrology (Enforcement) Rules 2011 और Meghalaya Legal Metrology (Enforcement) Rules 2011, नियम 22"},
-  {"fact": "तौल से पहले इलेक्ट्रॉनिक काँटे का ज़ीरो देखें", "source": "दिल्ली खाद्य एवं आपूर्ति विभाग, fsd.delhi.gov.in/fs/weights-and-measures"},
-  {"fact": "उपभोक्ता हेल्पलाइन 1915 तौल की शिकायत संबंधित विभाग तक भेजती है", "source": "consumerhelpline.gov.in/public/"},
-  {"fact": "उदाहरण: 2 किलो × 30 बोरी = 60 किलो", "source": "गुणा, जाँचा"}],
- "tags": ["mandi kanta", "taul me gadbad", "electronic kanta", "legal metrology", "mandi parchi", "kisan kahani", "किसान", "तराज़ू"],
- "hashtags": ["मंडी", "तौल", "किसान", "जादू", "किसानकहानी", "taazabhav"]
+  {
+   "fact": "लेन-देन में इस्तेमाल होने वाले बाट और काँटे का सत्यापन और मुहर ज़रूरी; बिना सत्यापन के इस्तेमाल पर दंड",
+   "source": "Legal Metrology Act 2009, धारा 24 और 33: indiacode.nic.in/bitstream/123456789/2102/1/2009l.pdf; weightnmeasures.delhi.gov.in/faqs (अंश 24 दिसंबर 2026 को खोज में पढ़े)"
+  },
+  {
+   "fact": "इलेक्ट्रॉनिक काँटे की दोबारा जाँच हर 12 महीने में",
+   "source": "Legal Metrology (General) Rules 2011, नियम 27(2): emaap.gov.in/gatc/faqs; megweights.gov.in/faqs.html; weightnmeasures.delhi.gov.in/faqs"
+  },
+  {
+   "fact": "मुहर पर सत्यापन की तिमाही और साल दर्ज होते हैं",
+   "source": "weightnmeasures.delhi.gov.in/faqs; megweights.gov.in/faqs.html"
+  },
+  {
+   "fact": "प्रमाणपत्र काँटे वाली जगह पर सामने टाँगना होता है (राज्य के नियम)",
+   "source": "Delhi Legal Metrology (Enforcement) Rules 2011 और Meghalaya Legal Metrology (Enforcement) Rules 2011, नियम 22"
+  },
+  {
+   "fact": "तौल से पहले इलेक्ट्रॉनिक काँटे का ज़ीरो देखें",
+   "source": "दिल्ली खाद्य एवं आपूर्ति विभाग, fsd.delhi.gov.in/fs/weights-and-measures"
+  },
+  {
+   "fact": "उपभोक्ता हेल्पलाइन 1915 तौल की शिकायत संबंधित विभाग तक भेजती है",
+   "source": "consumerhelpline.gov.in/public/"
+  },
+  {
+   "fact": "उदाहरण: 2 किलो × 30 बोरी = 60 किलो",
+   "source": "गुणा, जाँचा"
+  }
+ ],
+ "tags": [
+  "mandi kanta",
+  "taul me gadbad",
+  "electronic kanta",
+  "legal metrology",
+  "mandi parchi",
+  "kisan kahani",
+  "किसान",
+  "तराज़ू"
+ ],
+ "hashtags": [
+  "मंडी",
+  "तौल",
+  "किसान",
+  "जादू",
+  "किसानकहानी",
+  "taazabhav"
+ ],
+ "strip": true
 }

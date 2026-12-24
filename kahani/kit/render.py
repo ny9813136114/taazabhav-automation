@@ -30,7 +30,7 @@ def meta(film):
     return json.loads((Path(film) / "film.json").read_text(encoding="utf-8"))
 
 
-# The pull to the website, the same small strip on every film (24 Dec 2026):
+# The pull to the website, the same small strip on the films with "strip": true:
 # first "a question is coming", then where its answer is. It steps aside as
 # soon as the film itself shows the address in its ending.
 STRIP = """a => {
@@ -59,7 +59,7 @@ def _shoot(job):
         ok = page.evaluate("""async f => { for (const w of f.weights) await document.fonts.load(`${w} 40px "${f.name}"`, 'अA₹');
             await document.fonts.ready; return [...document.fonts].filter(x => x.status === 'loaded').length }""", m["font"])
         n = int(Path(film).resolve().name.split("-")[0])
-        if n > 1:
+        if m.get("strip"):
             page.evaluate(STRIP, {"n": n, "seconds": m["seconds"], "font": m["font"]["name"]})
         if ok < 2 * len(m["font"]["weights"]):
             problems.append(f"font files did not load ({ok})")

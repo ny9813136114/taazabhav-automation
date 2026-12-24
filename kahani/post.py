@@ -64,7 +64,7 @@ def description(film):
         ask = json.loads((Path(film["dir"]) / "web.json").read_text(encoding="utf-8"))["question"]
     except (KeyError, FileNotFoundError):
         ask = ""
-    top = f"❓ {ask}\n👉 जवाब: https://{film['link']}\n\n" if ask and "/" in film["link"] and film["link"].rsplit("/", 1)[1].isdigit() else ""
+    top = f"❓ {ask}\n👉 जवाब: https://{film['link']}\n\n" if film.get("ending", "question") == "question" and ask and "/" in film["link"] and film["link"].rsplit("/", 1)[1].isdigit() else ""
     tags = " ".join("#" + t.replace(" ", "") for t in film["hashtags"])
     return f"{top}{film['caption']}\n\n👉 {film['cta']}: https://{film['link']}\n\nस्रोत: {film['source']}\n\n{tags}"
 
@@ -109,17 +109,37 @@ def publish(path, film, rows, now, youtube=to_youtube, meta=to_meta, push=push_s
     return row
 
 
+def prepare(film, day):
+    """A film with prepare.py (today's real prices) fills in its data first.
+    prepare(day) raises when the data is not good enough, else returns the
+    film.json keys that change (title, caption)."""
+    p = Path(film["dir"]) / "prepare.py"
+    if not p.exists():
+        return film
+    ns = {"__file__": str(p), "__name__": "prepare"}
+    exec(compile(p.read_text(encoding="utf-8"), str(p), "exec"), ns)
+    return {**film, **ns["prepare"](day)}
+
+
 def main(mode):
     now = datetime.now(Q.IST)
     rows = Q.load()
     if mode == "publish" and any(r["at"][:10] == now.date().isoformat() for r in rows):
         print("[kahani] today's reel is already out")
         return 0
-    film = Q.pick(Q.films(), rows, now.date())
-    if not film:
-        raise RuntimeError("no kahani film is left to post: a new one must be made (kahani/NIYAM.md)")
     from kahani.kit.render import video
     Path(OUT).parent.mkdir(exist_ok=True)
+    films = Q.films()
+    while True:
+        film = Q.pick(films, rows, now.date())
+        if not film:
+            raise RuntimeError("no kahani film is left to post: a new one must be made (kahani/NIYAM.md)")
+        try:
+            film = prepare(film, now.date())
+            break
+        except Exception as e:  # today's prices are not in: the next film goes out, this one waits
+            print(f"::warning::{film['id']} cannot be made today: {e}")
+            films = [f for f in films if f["id"] != film["id"]]
     video(film["dir"], OUT)
     film = with_live_link(film)
     if mode != "publish":
