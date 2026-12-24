@@ -1,0 +1,18 @@
+{
+ "title": "दो थैलियाँ, एक झूठी! जासूस ने टैग और ताले से पकड़ा नक़ली बीज",
+ "seconds": 46, "fps": 24, "font": {"name": "Vesper Libre", "weights": [400, 900]},
+ "story": "बीज की थैली में छुपा ताला",
+ "genre": "जासूसी जाँच", "design": "पुराना अख़बार, हाफ़टोन फ़ोटो", "animation": "अख़बार घूमकर सामने आता है", "music": "जैज़ पियानो",
+ "caption": "दो थैलियाँ, दोनों पर लिखा “प्रमाणित बीज”। पर एक झूठी थी! जासूस ने ऐसे पकड़ा:\n\n🔎 सुराग़ 1: प्रमाणित बीज का टैग नीला होता है\n🔎 सुराग़ 2: सील यानी थैली का ताला। सील या टैग से छेड़छाड़ दिखे तो थैली मत ख़रीदो\n🔎 सुराग़ 3: पक्का बिल, जिस पर क़िस्म और लॉट नंबर लिखा हो। थैली के लॉट नंबर से मिलाओ\n\nटैग, थैली और बिल फसल बिकने तक सँभालकर रखो। बीज ठीक से न उगे तो बीज निरीक्षक को बताओ, यही आपके सबूत हैं।\n\nपर एक केस अब भी खुला है: बीज असली था, फिर भी पैदावार घटी। क़ातिल कौन? कौआ, थैली या तारीख़?",
+ "cta": "अपनी फसल की सही बुवाई का समय देखें", "link": "taazabhav.com/fasal-kab-boye",
+ "comment": "🕵️ क़ातिल कौन था? अपना शक यहाँ बताओ, जवाब भी वहीं: https://taazabhav.com/16\n\nआप बीज का बिल सँभालकर रखते हो? हाँ या नहीं लिखो।",
+ "source": "बीज नियम 1968 (भारत सरकार), TNAU बीज प्रमाणीकरण। पात्र, थैली और लॉट नंबर काल्पनिक।",
+ "facts": [
+  {"fact": "प्रमाणित बीज का टैग नीला (आधार बीज का सफ़ेद)", "source": "Seeds Rules 1968, https://seednet.gov.in/material/Seed_Rule_1968.htm (24 दिसंबर 2026 को खोज में उद्धृत पाठ पढ़ा)"},
+  {"fact": "सील या प्रमाणीकरण टैग से छेड़छाड़ हो तो बीज न ख़रीदें", "source": "Seeds Rules 1968 (टैग पर यही चेतावनी लिखनी होती है), https://agritech.tnau.ac.in/ta/seed_certification/pdf/Seed_Rules_1968.pdf"},
+  {"fact": "रसीद ज़रूर लें; उस पर क़िस्म, लॉट नंबर और वैधता देखें; टैग, लेबल और थैली सँभालें; बीज ठीक से न उगे तो बीज निरीक्षक को बताएँ", "source": "TNAU, https://agritech.tnau.ac.in/seed_certification/seed%20Certification_Quality%20Control.html"},
+  {"fact": "रसीद और बीज का पैकेट फसल कटने/बिकने तक रखें", "source": "A Manual on Seed Production and Certification, https://agritech.tnau.ac.in/seed_certification/pdf/A%20Manual%20on%20Seed%20Production%20and%20Certification.pdf"},
+  {"fact": "(पेज) गेहूं की बुवाई सही समय से एक हफ़्ता टले तो लगभग 150 किलो प्रति एकड़ उपज घटती है; सही समय नवंबर का पहला पखवाड़ा (पंजाब)", "source": "PAU रबी पैकेज 2025-26, https://pau.edu/content/ccil/pf/pp_rabi.pdf; taazabhav.com/fasal-kab-boye"}],
+ "tags": ["nakli beej", "pramanit beej", "certified seed", "beej ka tag", "beej ka bill", "kisan kahani", "किसान", "बीज"],
+ "hashtags": ["बीज", "प्रमाणितबीज", "नक़लीबीज", "किसान", "किसानकहानी", "taazabhav"]
+}
