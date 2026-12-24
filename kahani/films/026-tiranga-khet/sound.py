@@ -1,4 +1,4 @@
-# Sarangi: a bowed string with many small partials, slides between notes and a breathing bow, over a tanpura. A needle ticks through cloth.
+# Sarangi: a bowed string with many small partials, slides between notes and a breathing bow, over a tanpura. A needle ticks through cloth, scissors snip at each division.
 import json, re
 from pathlib import Path
 import numpy as np
@@ -23,16 +23,22 @@ for i in range(int(D/.78)): add(i*.78, pluck([sa*.75, sa, sa, sa/2][i % 4]), .02
 def tick(v): t = T(.05); add_ = rng.normal(size=len(t))*np.exp(-t*170)+.7*np.sin(2*np.pi*3100*t)*np.exp(-t*140); return add_*v
 for i in range(int((D-1)/.195)): add(i*.195, tick(1 if i % 4 == 0 else .55), .022)
 def dhol(f, d=.4): t = T(d); return np.sin(2*np.pi*f*t*(1+.35*np.exp(-t*30)))*np.exp(-t*9)
-phrase(0, [("p", .5), ("m", .3), ("g", .8), ("r", .4), ("s", 1.3)]); phrase(3.5, [("s", .5), ("r", .4), ("g", 1.2), ("r", .9)]); phrase(6.6, [("g", .5), ("m", .5), ("p", 1.5)])
-phrase(9.2, [("p", .5), ("m", .5), ("r", 1.0), ("s", 1.4)]); phrase(L[4]["s"], [("s", .4), ("g", .4), ("p", .9), ("d", .5), ("p", .9), ("m", .4), ("g", 1.4)])
-phrase(L[5]["s"]-.1, [("g", .6), ("r", .5), ("s", .6), ("n", .6), ("s", 1.2)], .06)
-phrase(L[6]["s"], [("s", .7), ("r", .4), ("s", .5), ("n", 1.0), ("s", .8)], .055)
-phrase(L[7]["s"], [("s", .5), ("g", .5), ("m", .5), ("p", 1.2), ("d", .6), ("N", .6), ("S", 1.6)], .06)
-phrase(L[8]["s"], [("S", .7), ("N", .3), ("d", .4), ("p", .9), ("m", .3), ("g", 1.0)], .06); phrase(L[9]["s"], [("p", .3), ("d", .3), ("p", .3), ("g", .7)], .05)
-phrase(L[10]["s"]-.2, [("s", .4), ("r", .3), ("g", .5), ("p", 1.0), ("d", .4), ("S", 1.3), ("N", .4), ("d", .4), ("p", 1.2), ("g", .5), ("r", .5), ("s", 1.4)], .055)
+phrase(0, [("p", .5), ("m", .3), ("g", .8), ("r", .4), ("s", 1.3), ("r", .5), ("g", 1.0)])
+phrase(L[1]["s"], [("s", .5), ("g", .5), ("p", 1.3), ("d", .4), ("p", 1.2)])
+phrase(L[2]["s"], [("p", .4), ("m", .5), ("g", .7), ("r", .5), ("n", .6), ("s", 1.0)])  # each cut sinks a little lower
+phrase(L[3]["s"], [("g", .4), ("r", .4), ("s", 1.4)])
+phrase(L[6]["s"]-.4, [("s", .6), ("r", .5), ("g", .8), ("r", .4), ("n", .5), ("s", 1.4)], .062)
+phrase(L[7]["s"], [("s", .5), ("g", .5), ("m", .4), ("p", 1.1), ("d", .5), ("N", .5), ("S", .9)], .058)
+phrase(L[8]["s"], [("S", .6), ("N", .3), ("d", .5), ("p", .9), ("d", .5), ("N", .5), ("S", 1.6)], .055)
+phrase(L[9]["s"], [("s", .5), ("r", .4), ("g", .8), ("m", .4), ("p", 1.3), ("m", .4), ("g", .9), ("p", .6), ("d", .5), ("S", 1.5), ("N", .4), ("d", .4), ("p", .9), ("g", .5), ("s", 1.2)], .052)
 b = .39
-for i in range(int((L[5]["s"]-L[4]["s"])/b)): add(L[4]["s"]+i*b, dhol(82 if i % 4 in (0, 3) else 150), .10 if i % 4 == 0 else .05)
-for i in range(int((D-1-L[7]["s"])/b)): add(L[7]["s"]+i*b, dhol(82 if i % 4 in (0, 3) else 150), .11 if i % 4 == 0 else .055)
+for i in range(int((D-1.5-L[7]["s"])/b)): add(L[7]["s"]+i*b, dhol(82 if i % 4 in (0, 3) else 150), .10 if i % 4 == 0 else .05)
+def snip(t0):  # two blades closing: a rising scrape and a click
+    t = T(.13); x = rng.normal(size=len(t))*np.sin(np.pi*t/.13)**2*(.4+t*5); add(t0, np.diff(x, prepend=0), .05); q = T(.06); add(t0+.12, np.sin(2*np.pi*3900*q)*np.exp(-q*90)+.6*np.sin(2*np.pi*5700*q)*np.exp(-q*120), .06)
+snip(W(0, "कैंची")); snip(W(0, "कैंची")+.28)
+for c in (L[1]["words"][7][0], L[2]["words"][2][0], L[2]["words"][7][0]): [snip(c+k*.21) for k in range(3)]
+def motor(t0, d, v): t = T(d); f = 34+8*np.minimum(t*1.5, 1); ph = 2*np.pi*np.cumsum(f)/R; x = sum(np.sin(h*ph)/h**.5 for h in range(1, 14))*(.6+.4*np.sin(ph/2)); add(t0, x*np.minimum(t*4, 1)*np.clip((d-t)*2.5, 0, 1), v)
+motor(L[4]["s"]-.2, L[6]["s"]-L[4]["s"]-.5, .014); motor(W(8, "ट्रैक्टर")-.7, 2.0, .014)
 def ghungroo(t): [add(t+k*.02, np.sin(2*np.pi*f*T(.5))*np.exp(-T(.5)*13), .018) for k, f in enumerate((4200, 5100, 3700, 4700))]
-for q in (W(5, "दादी"), L[8]["s"], L[9]["s"]-.1, W(10, "देखिए")-.2): ghungroo(q); ghungroo(q+.14)
+for q in (W(3, "रूमाल")-.1, W(5, "बाहर"), W(7, "काम"), W(8, "ज़मीन")-.1, W(9, "ताज़ा")-.4): ghungroo(q); ghungroo(q+.14)
 finish(H, out[:D*R], music_level=1.0, duck=.5)
