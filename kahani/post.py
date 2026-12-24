@@ -12,6 +12,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import requests
+
 from kahani import queue as Q
 
 OUT = "engine-out/kahani.mp4"
@@ -34,6 +36,26 @@ def push_state(msg):
         if git("push", "origin", "HEAD:main", check=False).returncode == 0:
             return
     raise RuntimeError("could not save the posted-films list, so nothing was posted")
+
+
+def short_link(film):
+    """taazabhav.com/7: the film's own page, "part two" of the story."""
+    return f"taazabhav.com/{int(film['id'].split('-')[0])}"
+
+
+def with_live_link(film, get=requests.get):
+    """The short address when its page is up, else the tool's own address,
+    so a post never carries a link that opens nothing."""
+    short = short_link(film)
+    try:
+        r = get("https://" + short, timeout=20)
+        up = r.status_code == 200 and r.url.rstrip("/").endswith("/kahani/" + short.split("/")[1])
+    except Exception:
+        up = False
+    if not up:
+        print(f"::warning::{short} is not up, using {film['link']}")
+        return {**film, "comment": film["comment"].replace("https://" + short, "https://" + film["link"])}
+    return {**film, "link": short}
 
 
 def description(film):
@@ -93,6 +115,7 @@ def main(mode):
     from kahani.kit.render import video
     Path(OUT).parent.mkdir(exist_ok=True)
     video(film["dir"], OUT)
+    film = with_live_link(film)
     if mode != "publish":
         print(f"[kahani] preview only: {film['id']}\n{film['title']}\n{description(film)}")
         return 0

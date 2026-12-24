@@ -140,7 +140,7 @@ function frame(t) {
     // milestone
     o += g(745, 1580, 0, mix(.3, 1, k), S('M-230 0V-420Q-230 -640 0 -640Q230 -640 230 -420V0Z', '#fff', 'h1', 9) + `<path d="M-226 -420Q-226 -636 0 -636Q226 -636 226 -420Z" fill="${PLUM}"/>` + T('मंडी', 0, -470, 120, '#fff') + g(0, -230, 0, 1 + .07 * Math.sin(t * 6), T('?', -10, 40, 230, RUST)) + T('किमी', 0, -60, 100));
     o += note(t, 330, 1640, .56, [0], { run: .5, mood: 1, look: 1, ar: 1, al: 1 });
-    const u = back(p(t, a + .55, .4)); o += g(540, 560, Math.sin(t * 2.6) * .6, u, S('M-490 -66H490L466 0L490 66H-490L-466 0Z', INK, null, 6) + sans('taazabhav.com/best-mandi', 0, 22, 62, '#fff', 850));
+    const u = back(p(t, a + .55, .4)); o += g(540, 560, Math.sin(t * 2.6) * .6, u, S('M-490 -66H490L466 0L490 66H-490L-466 0Z', INK, null, 6) + sans('taazabhav.com/6', 0, 36, 104, '#fff', 850));
     o += `<rect x="150" y="1748" width="780" height="76" fill="#fbfdf8" stroke="${INK}" stroke-width="4"/>` + T('हिसाब उदाहरण का है · पात्र काल्पनिक', 540, 1800, 42);
   }
   const w = WORDS.filter(x => t >= x[0]).pop(); o += plate(t, w[0], w[1]);

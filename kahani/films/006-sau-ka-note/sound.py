@@ -3,7 +3,7 @@ import json, re
 from pathlib import Path
 import numpy as np
 from kahani.kit.voice import R, finish
-H = Path(__file__).parent; D = 45
+H = Path(__file__).parent; D = 48
 L = json.loads(re.search(r"LINES=(.*?);\n", (H/"voice.js").read_text()).group(1)); rng = np.random.default_rng(6); out = np.zeros((D+5)*R)
 W = lambda i, w: next(x[0] for x in L[i]["words"] if w in x[1])
 T = lambda d: np.arange(int(d*R))/R

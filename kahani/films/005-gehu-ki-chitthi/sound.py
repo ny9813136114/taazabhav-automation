@@ -3,7 +3,7 @@ import json, re
 from pathlib import Path
 import numpy as np
 from kahani.kit.voice import R, finish
-H = Path(__file__).parent; D = 48
+H = Path(__file__).parent; D = 51
 L = json.loads(re.search(r"LINES=(.*?);\n", (H/"voice.js").read_text()).group(1)); rng = np.random.default_rng(5); out = np.zeros((D+6)*R)
 T = lambda d: np.arange(int(d*R))/R
 def add(t, x, v): i = int(t*R); out[i:i+len(x)] += (x*v)[:len(out)-i]

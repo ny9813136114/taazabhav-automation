@@ -11,8 +11,21 @@ another film's characters, drawing code, colours, layout, ending or joke structu
 the level of finish, then draw something that could not be mistaken for them.
 
 The viewer is a farmer on a phone, often without sound: a hook in the first 2 seconds, one idea, one useful
-fact, big text (54 px or more; small print 34), something moving all the time, an ending that makes them comment
-or open the tool.
+fact, big text (54 px or more; small print 34), something moving all the time, an ending that sends them to the film's own page.
+
+## The ending: get them to the website
+YouTube Shorts and Instagram captions have no clickable links, so every film has a short address people can read, say and type:
+**taazabhav.com/<film number>** (film 007 = `taazabhav.com/7`). It opens "part two" of the story: one question to tap, the answer, then the tool.
+- The film gives one complete useful fact, and opens ONE more question it does not answer (the viewer's own number, a guess, "who was right?").
+  That question is the first thing on the page. Never fake or hide something needed to stay safe.
+- The last spoken line asks it and says the address in words, e.g. "जवाब देखो: ताज़ा भाव डॉट कॉम, स्लैश सात।" Word it differently in every film.
+- `taazabhav.com/7` stands on screen for the last 3 seconds or more, as big as fits (60 px or more), in a font whose Latin letters read clearly
+  (Arial/sans-serif if the film's font does not), y between 150 and 1500. Do not write the tool's long address in the film.
+- `web.json` in the film folder is that page:
+  `{"title": "<60 letters", "teaser": "1-2 short sentences continuing the story", "question": "...", "options": [{"t": "...", "ok": true, "say": "why, 1-2 sentences"}, ...2 to 4],
+  "fact": "the useful point in 1-2 sentences", "tool": "/pala-alert", "tool_label": "what the tool gives them", "share": "one WhatsApp sentence that dares a friend"}`
+  Exactly one option is ok, unless it asks for the viewer's own situation: then every option is ok and `say` gives advice for it. Every claim is in film.json `facts`.
+  Then run `python3 -m kahani.web`, which writes `kahani/web.json`; the website reads that file once a day by itself.
 
 ## Steps
 1. `python3 -m kahani.queue` (what is waiting). Take the lowest number in `kahani/blueprint.json` that has no
@@ -29,7 +42,8 @@ or open the tool.
    time the text and mouths to the speech. Keep important things between y 150 and y 1560 (app buttons cover the rest) and x 60 to 960.
 6. `sound.py`: its own music and effects in numpy, ends with `from kahani.kit.voice import finish; finish(<film dir>, music)`. No downloaded music.
    Run from the repo root with `PYTHONPATH=.`.
-7. `film.json`: same keys as film 001. `title` is a curiosity hook, `caption` retells it with the useful points, `comment` holds the link plus a question,
+7. `film.json`: same keys as film 001. `title` is a curiosity hook, `caption` retells it with the useful points, `link` is the tool's address,
+   `comment` holds https://taazabhav.com/<film number> plus a question,
    `facts` lists every claim with its source.
 8. Look at it: `python3 -m kahani.kit.render check <film dir>` and open the sheet. Look at 6 or more moments at full size as well. Fix cut or
    overlapping text, empty frames, dull stretches, faces that look wrong. Repeat until it is good. Then `render video <film dir> engine-out/x.mp4`.

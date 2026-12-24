@@ -123,9 +123,9 @@ function frame(t) {
     s += field(t, 0) + calendar(t, 226, 860, .84, '1', 'जनवरी', -5) + raja(t, mix(1240, 740, out(p(t, I - .3, 1.2))), 1550 - hop * 34, 1.02, { tip: 1, la: 52, lb: 60, ra: -28, rb: -100, look: -1, dance: .35 }); void k; }
   else { const k = out(p(t, J - .3, .7)), u = out(p(t, W(9, 'अभी') - .4, .5));
     s += field(t, 0) + rani(t, mix(1300, 850, k), 1590, .96) + raja(t, 555, 1590, .4, { la: 130, ra: -130, look: 0 }) + gopal(t, mix(-300, 250, k), 1590, 1.0, { up: 1, umb: 1, label: '₹900' }) +
-      g(540, 590, sw(t, 2.6, .8), u, P('M-500 -76H500L472 0L500 76H-500L-472 0Z') + `<text x="0" y="21" font-size="56" font-weight="700" font-family="Arial,Liberation Sans,DejaVu Sans,sans-serif" textLength="880" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="${LIT}">taazabhav.com/fasal-bima-2026</text>`); }
+      g(540, 590, sw(t, 2.6, .8), u, P('M-500 -76H500L472 0L500 76H-500L-472 0Z') + `<text x="0" y="32" font-size="100" font-weight="700" font-family="Arial,Liberation Sans,DejaVu Sans,sans-serif" text-anchor="middle" fill="${LIT}">taazabhav.com/3</text>`); }
   s += front + stage(t >= J - .3 || t >= E && t < F) + (b ? board(t, b[0], b[1]) : '');
   if (t >= J - .3) s += `<text x="540" y="1784" font-size="46" text-anchor="middle" fill="${LIT}">ओले का नुकसान 72 घंटे में बताएँ: 14447</text><text x="540" y="1850" font-size="38" text-anchor="middle" fill="${LIT}">तारीख़ और नियम राज्य के अनुसार · पात्र काल्पनिक</text>`;
   if (t >= E && t < F) s += `<text x="540" y="1812" font-size="46" text-anchor="middle" fill="${LIT}">उदाहरण: ₹60,000 बीमित राशि का 1.5%</text>`;
-  return s + (t > 43.6 ? `<rect width="1080" height="1920" fill="#160401" opacity="${p(t, 43.6, .4)}"/>` : '');
+  return s + (t > 46.6 ? `<rect width="1080" height="1920" fill="#160401" opacity="${p(t, 46.6, .4)}"/>` : '');
 }

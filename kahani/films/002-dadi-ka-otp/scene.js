@@ -160,7 +160,7 @@ const scenes = [
   // 8. The cover
   [33.94, 38.41, (t, u, i) => page + panel('M24 24 H1056 V1896 H24Z', rays(540, 1250, C.yel, '#ffe873', i * .02) + dots(0, 1250, 1100, 660, C.pink, 1, 44, 24) + g(540, 1330, 1.26, u > 1 ? -4 : 3, dadi(t, { eyes: u < 1.4 ? 'open' : 'shades', drop: p(u, 1.4, .3) }))) +
     `<path d="M24 24 H1056 V470 L24 560Z" fill="${C.red}" ${O(16)}/>` + g(540, 210, slam(u, 0), -5, T(0, 0, 128, 'लोन माफ़ी का', C.white, 28)) + g(540, 390, slam(u, .5), -5, T(0, 0, 184, 'पूरा सच', C.yel, 34)) +
-    g(540, 690, slam(u, 1.35), -2, `<rect x="-462" y="-84" width="948" height="172" fill="${C.ink}"/><rect x="-474" y="-98" width="948" height="172" fill="${C.white}" ${O(12)}/>${T(0, 10, 57, 'taazabhav.com/kisan-credit-card', C.ink)}`) +
+    g(540, 690, slam(u, 1.35), -2, `<rect x="-462" y="-84" width="948" height="172" fill="${C.ink}"/><rect x="-474" y="-98" width="948" height="172" fill="${C.white}" ${O(12)}/>${T(0, 20, 100, 'taazabhav.com/2', C.ink)}`) +
     g(540, 1690, slam(u, 2.4) * (1 + (i % 6 < 3 ? .03 : 0)), 3, `<rect x="-396" y="-76" width="800" height="164" fill="${C.ink}"/><rect x="-408" y="-90" width="800" height="164" fill="${C.cyan}" ${O(13)}/>${T(-8, 28, 104, 'अपनी दादी को भेजो!')}`) + `<rect x="24" y="1796" width="1032" height="84" fill="${C.ink}"/><text x="540" y="1852" font-size="38" font-weight="600" fill="#fff" text-anchor="middle">पात्र काल्पनिक · ठगी से बचाव के लिए</text>`],
 ];
 
