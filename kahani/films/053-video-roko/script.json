@@ -1,0 +1,8 @@
+{"seconds": 23,
+ "voices": {"host": {"voice": "hi-IN-MadhurNeural", "rate": "+34%", "pitch": "+6Hz", "level": 0.19},
+            "sakhi": {"voice": "hi-IN-SwaraNeural", "rate": "+16%", "pitch": "+4Hz", "level": 0.18}},
+ "lines": [
+ {"who": "host", "text": "वीडियो रोको! जो कार्ड आए, वही आज का काम!", "at": 0.08},
+ {"who": "sakhi", "text": "चूक गए? एक मौका और!", "at": 8.5},
+ {"who": "host", "text": "नहीं रोका? तो चाय पियो, फिर सोचो!", "at": 15.3},
+ {"who": "sakhi", "text": "क्या आया? नंबर कमेंट में लिखो!", "at": 18.25}]}
