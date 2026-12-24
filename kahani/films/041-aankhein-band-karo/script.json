@@ -1,0 +1,76 @@
+{
+ "seconds": 54,
+ "voices": {
+  "kahani": {
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "-8%",
+   "pitch": "-12Hz",
+   "level": 0.12
+  },
+  "kisan": {
+   "voice": "hi-IN-MadhurNeural",
+   "rate": "+4%",
+   "pitch": "-16Hz"
+  },
+  "beti": {
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+16%",
+   "pitch": "+38Hz",
+   "level": 0.15
+  },
+  "phone": {
+   "voice": "hi-IN-SwaraNeural",
+   "rate": "+16%",
+   "pitch": "-4Hz",
+   "fx": "highpass=f=380,lowpass=f=3100,acompressor=threshold=0.05:ratio=6",
+   "level": 0.14
+  }
+ },
+ "lines": [
+  {
+   "who": "kahani",
+   "text": "आँखें बंद करो। बस सुनो।",
+   "at": 0.5
+  },
+  {
+   "who": "kisan",
+   "text": "नींद नहीं आ रही। गेहूँ पीला पड़ रहा है… इतनी रात को पूछूँ किससे?",
+   "at": 4.7
+  },
+  {
+   "who": "beti",
+   "text": "बाबा, किसान कॉल सेंटर! रात दस बजे तक खुला है।",
+   "gap": 0.3
+  },
+  {
+   "who": "phone",
+   "text": "नमस्कार, किसान कॉल सेंटर। अपनी भाषा में बताइए, क्या दिक़्क़त है?",
+   "gap": 5.0
+  },
+  {
+   "who": "kisan",
+   "text": "जी, गेहूँ के पत्ते पीले हो रहे हैं।",
+   "gap": 0.35
+  },
+  {
+   "who": "phone",
+   "text": "घबराइए मत। फ़सल कितने दिन की है? पानी कब दिया? पूरा खेत पीला है, या कहीं-कहीं?",
+   "gap": 0.3
+  },
+  {
+   "who": "kisan",
+   "text": "बिटिया, इस फ़ोन के पैसे कितने कटे?",
+   "gap": 2.0
+  },
+  {
+   "who": "beti",
+   "text": "एक रुपया भी नहीं, बाबा! यह मुफ़्त है।",
+   "gap": 0.3
+  },
+  {
+   "who": "kahani",
+   "text": "अब आँखें खोलो।",
+   "gap": 2.9
+  }
+ ]
+}

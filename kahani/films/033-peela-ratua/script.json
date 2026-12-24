@@ -1,0 +1,6 @@
+{"seconds": 18,
+ "voices": {"dheere": {"voice": "hi-IN-SwaraNeural", "rate": "-6%", "pitch": "-14Hz", "level": 0.15, "fx": "highpass=f=90,equalizer=f=220:t=q:w=1:g=3"}},
+ "lines": [
+  {"who": "dheere", "text": "पत्ता पीला है? रगड़कर देखो।", "at": 0.35},
+  {"who": "dheere", "text": "पीला पाउडर लगा? यही पीला रतुआ का निशान है।", "at": 9.3}
+ ]}
