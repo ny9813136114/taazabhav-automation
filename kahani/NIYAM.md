@@ -14,6 +14,9 @@ The viewer is a farmer on a phone, often without sound: a hook in the first 2 se
 fact, big text (54 px or more; small print 34), something moving all the time, an ending that sends them to the film's own page.
 
 ## The ending: get them to the website
+
+The kit itself adds a small strip at the top (y 28 to 92) from second 3: first "a question is coming", then the film's address,
+until the ending shows it. Keep that area free of words, never give the answer in the film, and never in the caption or comment.
 YouTube Shorts and Instagram captions have no clickable links, so every film has a short address people can read, say and type:
 **taazabhav.com/<film number>** (film 007 = `taazabhav.com/7`). It opens "part two" of the story: one question to tap, the answer, then the tool.
 - The film gives one complete useful fact, and opens ONE more question it does not answer (the viewer's own number, a guess, "who was right?").

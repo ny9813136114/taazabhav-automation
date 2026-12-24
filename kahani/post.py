@@ -59,8 +59,14 @@ def with_live_link(film, get=requests.get):
 
 
 def description(film):
+    """The question and the address come first: apps show only the first lines."""
+    try:
+        ask = json.loads((Path(film["dir"]) / "web.json").read_text(encoding="utf-8"))["question"]
+    except (KeyError, FileNotFoundError):
+        ask = ""
+    top = f"❓ {ask}\n👉 जवाब: https://{film['link']}\n\n" if ask and "/" in film["link"] and film["link"].rsplit("/", 1)[1].isdigit() else ""
     tags = " ".join("#" + t.replace(" ", "") for t in film["hashtags"])
-    return f"{film['caption']}\n\n👉 {film['cta']}: https://{film['link']}\n\nस्रोत: {film['source']}\n\n{tags}"
+    return f"{top}{film['caption']}\n\n👉 {film['cta']}: https://{film['link']}\n\nस्रोत: {film['source']}\n\n{tags}"
 
 
 def to_youtube(path, film):

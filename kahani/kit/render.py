@@ -30,6 +30,22 @@ def meta(film):
     return json.loads((Path(film) / "film.json").read_text(encoding="utf-8"))
 
 
+# The pull to the website, the same small strip on every film (24 Dec 2026):
+# first "a question is coming", then where its answer is. It steps aside as
+# soon as the film itself shows the address in its ending.
+STRIP = """a => {
+  const e = document.createElement('div');
+  e.style.cssText = `position:absolute;left:540px;top:60px;transform:translate(-50%,-50%);padding:9px 30px 11px;border-radius:40px;background:#111d;color:#fff;font:700 38px "${a.font}",Arial;white-space:nowrap`;
+  document.body.append(e);
+  const seek = window.seek;
+  window.seek = t => { seek(t);
+    const own = [...document.querySelectorAll('text')].some(x => x.textContent.includes('taazabhav.com'));
+    const late = t > a.seconds * .42, k = Math.min(1, Math.max(0, (t - 3) / .3));
+    e.style.opacity = own ? 0 : k;
+    e.innerHTML = late ? `जवाब यहाँ: <b style="color:#ffd84a;font-family:Arial">taazabhav.com/${a.n}</b>` : 'आख़िर में आपसे एक <b style="color:#ffd84a">सवाल</b> है'; };
+}"""
+
+
 def _shoot(job):
     film, times, out, check = job
     from playwright.sync_api import sync_playwright
@@ -42,6 +58,9 @@ def _shoot(job):
         page.goto((Path(film).resolve() / "stage.html").as_uri())
         ok = page.evaluate("""async f => { for (const w of f.weights) await document.fonts.load(`${w} 40px "${f.name}"`, 'अA₹');
             await document.fonts.ready; return [...document.fonts].filter(x => x.status === 'loaded').length }""", m["font"])
+        n = int(Path(film).resolve().name.split("-")[0])
+        if n > 1:
+            page.evaluate(STRIP, {"n": n, "seconds": m["seconds"], "font": m["font"]["name"]})
         if ok < 2 * len(m["font"]["weights"]):
             problems.append(f"font files did not load ({ok})")
         for i, t in times:
