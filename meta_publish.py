@@ -27,7 +27,11 @@ GRAPH = f"https://graph.facebook.com/{GRAPH_VERSION}"
 TIMEOUT = 60
 IG_POLL_SECONDS = 10
 IG_POLL_MAX = 60  # 10 minutes: longer Reels (series C, ~45 s) can take over 5
-IG_TRIES = 3  # a failed IG Reel is tried again from a new container; try 2 uses an IG-safe re-encode
+IG_TRIES = 5  # a failed IG Reel is tried again from a new container; tries 2+ use an IG-safe re-encode
+# Wait before try 2, 3, 4, 5. 16-23 Dec 2026: Instagram's upload host answered "ProcessingFailedError"
+# (HTTP 400, retriable false) on most days, and a try 3 once worked, so it is a flaky error
+# on their side; three tries one after another within a second were not enough.
+IG_RETRY_WAIT = (30, 60, 120, 180)
 IG_PUBLISH_TRIES = 3
 
 
@@ -328,6 +332,8 @@ def publish_all(video_path, caption, s=requests, sleep=time.sleep, comment=None,
                 print(f"[meta] Instagram try {i + 1} failed: {e}")
                 if i == IG_TRIES - 1:
                     out["errors"].append(f"Instagram: {e}")
+                else:
+                    sleep(IG_RETRY_WAIT[min(i, len(IG_RETRY_WAIT) - 1)])
     else:
         out["errors"].append("Instagram: no Instagram account linked to the Page")
     # Commented last: by now the Reel has had minutes to process.

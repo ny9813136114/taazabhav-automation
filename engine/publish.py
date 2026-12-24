@@ -169,6 +169,18 @@ def meta_reels(path, ep, alert):
     print(f"[engine] Meta Reel: FB {res.get('facebook')} IG {res.get('instagram')}")
     for err in res.get("errors") or []:
         print(f"[engine] Meta error: {err}")
+    for err in res.get("errors") or []:
+        # The run stays green on purpose (a red run makes Self-heal rerun the job, which would
+        # post the video twice on YouTube and Facebook), so show it as a warning on the run page.
+        print(f"::warning title=Meta Reel ({ep['series']}) not fully posted::{err}".replace("\n", " ")[:900])
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary and res.get("errors"):
+        try:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"### Meta Reel {ep['series']}: FB {res.get('facebook')} / IG {res.get('instagram')}\n\n"
+                         + "\n".join(f"- {e}" for e in res["errors"]) + "\n")
+        except OSError:
+            pass
     if res.get("errors"):
         alert(f"TaazaBhav engine: FB/IG Reel ({ep['series']}) failed:\n" + "\n".join(res["errors"])[:500])
     if res.get("facebook") or res.get("instagram"):
