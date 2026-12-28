@@ -1,0 +1,204 @@
+{
+ "week_start": "2026-12-21",
+ "summary": {
+  "posts": 13,
+  "fb": 8,
+  "ig": 5,
+  "total": {
+   "reach": 1437,
+   "shares": 0,
+   "comments": 10,
+   "saves": 0,
+   "reactions": 20
+  },
+  "formats": {
+   "Yojana / Tool Reel": {
+    "posts": 8,
+    "score": 4,
+    "reach": 1088,
+    "per_post": 0.5
+   },
+   "V": {
+    "posts": 3,
+    "score": 5,
+    "reach": 323,
+    "per_post": 1.7
+   },
+   "bhav2": {
+    "posts": 2,
+    "score": 1,
+    "reach": 26,
+    "per_post": 0.5
+   }
+  }
+ },
+ "posts": [
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122129334783489082",
+   "time": "2026-12-27T12:33:34+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "ओला-राजा की छतरी: ₹60,000 की फ़सल, छतरी सिर्फ़ ₹900 की!",
+   "link": "https://www.facebook.com/reel/1705201618000503/",
+   "reach": 28,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122129175381489082",
+   "time": "2026-12-26T12:31:38+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "रात 2 बजे लाइट आई! …और भैंस को सब पता था 😂",
+   "link": "https://www.facebook.com/reel/1815182220617538/",
+   "reach": 16,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122128994595489082",
+   "time": "2026-12-25T12:31:50+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "दादी ने ठग को ऐसा OTP दिया…",
+   "link": "https://www.facebook.com/reel/1181715697840573/",
+   "reach": 44,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122128806183489082",
+   "time": "2026-12-24T12:32:19+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "54 किलो का भूत! मंडी में माल कहाँ गायब हुआ?",
+   "link": "https://www.facebook.com/reel/2371266976746749/",
+   "reach": 196,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122128776291489082",
+   "time": "2026-12-24T07:43:14+05:30",
+   "format": "V",
+   "hook": "उज्जैन मंडी भाव आज | लहसुन, प्याज़, धान, आलू का पूरा हाल | 22 दिसंबर",
+   "link": "https://www.facebook.com/reel/1517660423595813/",
+   "reach": 54,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 1
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122128677471489082",
+   "time": "2026-12-23T18:30:46+05:30",
+   "format": "bhav2",
+   "hook": "कपास: सबसे ऊंचा भाव किस मंडी में? · 23 दिसंबर",
+   "link": "https://www.facebook.com/122114295681489082/posts/122128677471489082",
+   "reach": 22,
+   "shares": 0,
+   "comments": 1,
+   "reactions": 0
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122128610643489082",
+   "time": "2026-12-23T08:22:03+05:30",
+   "format": "V",
+   "hook": "जावरा मंडी भाव आज | लहसुन, प्याज़, मूंगफली, सोयाबीन का पूरा हाल | 21 दिसंबर",
+   "link": "https://www.facebook.com/reel/1165926856081936/",
+   "reach": 53,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 3
+  },
+  {
+   "net": "facebook",
+   "id": "1297351930130917_122128368417489082",
+   "time": "2026-12-22T07:37:25+05:30",
+   "format": "V",
+   "hook": "शुजालपुर मंडी भाव आज | लहसुन, सोयाबीन, गेहूं का पूरा हाल | 21 दिसंबर",
+   "link": "https://www.facebook.com/reel/1481592926857624/",
+   "reach": 216,
+   "shares": 0,
+   "comments": 2,
+   "reactions": 2
+  },
+  {
+   "net": "instagram",
+   "id": "18107618456548062",
+   "time": "2026-12-27T12:33:37+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "ओला-राजा की छतरी: ₹60,000 की फ़सल, छतरी सिर्फ़ ₹900 की!",
+   "link": "https://www.instagram.com/reel/DhcWLZjMDf_/",
+   "reach": 105,
+   "shares": 0,
+   "saves": 0,
+   "views": 112,
+   "comments": 0,
+   "reactions": 4
+  },
+  {
+   "net": "instagram",
+   "id": "18141404632659451",
+   "time": "2026-12-26T12:31:51+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "रात 2 बजे लाइट आई! …और भैंस को सब पता था 😂",
+   "link": "https://www.instagram.com/reel/DhZxLqAuz4o/",
+   "reach": 116,
+   "shares": 0,
+   "saves": 0,
+   "views": 163,
+   "comments": 0,
+   "reactions": 0
+  },
+  {
+   "net": "instagram",
+   "id": "18084649706562182",
+   "time": "2026-12-25T12:31:57+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "दादी ने ठग को ऐसा OTP दिया…",
+   "link": "https://www.instagram.com/reel/DhXMZVINp4_/",
+   "reach": 203,
+   "shares": 0,
+   "saves": 0,
+   "views": 249,
+   "comments": 0,
+   "reactions": 3
+  },
+  {
+   "net": "instagram",
+   "id": "18136972624743985",
+   "time": "2026-12-24T12:33:16+05:30",
+   "format": "Yojana / Tool Reel",
+   "hook": "54 किलो का भूत! मंडी में माल कहाँ गायब हुआ?",
+   "link": "https://www.instagram.com/reel/DhUnwEUzuqz/",
+   "reach": 380,
+   "shares": 0,
+   "saves": 0,
+   "views": 434,
+   "comments": 0,
+   "reactions": 7
+  },
+  {
+   "net": "instagram",
+   "id": "18142439980629777",
+   "time": "2026-12-23T18:31:16+05:30",
+   "format": "bhav2",
+   "hook": "कपास: सबसे ऊंचा भाव किस मंडी में? · 23 दिसंबर",
+   "link": "https://www.instagram.com/p/DhSr8qfDXrx/",
+   "reach": 4,
+   "shares": 0,
+   "saves": 0,
+   "views": 8,
+   "comments": 0,
+   "reactions": 0
+  }
+ ],
+ "errors": []
+}
